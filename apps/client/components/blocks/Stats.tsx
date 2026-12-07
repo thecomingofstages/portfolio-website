@@ -11,15 +11,21 @@ export default function Stats({ block }: BlockProps<"stats">) {
 
   return (
     <div className="flex flex-col gap-6 py-8">
-      {title ? <h2>{title}</h2> : null}
+      {title ? <h2 data-field="title">{title}</h2> : null}
       <ul className="grid gap-4 md:grid-cols-3">
         {items.map((item, i) => (
           <li key={i} className="flex flex-col gap-1 rounded-card bg-card-bg p-6">
             <span className="font-heading text-h1">
               {typeof item.value === "number" ? item.value.toLocaleString("th-TH") : item.value}
             </span>
-            <span className="text-body-lg">{item.label}</span>
-            {item.note ? <p className="text-muted">{item.note}</p> : null}
+            <span data-field={`items.${i}.label`} className="text-body-lg">
+              {item.label}
+            </span>
+            {item.note ? (
+              <p data-field={`items.${i}.note`} className="text-muted">
+                {item.note}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
