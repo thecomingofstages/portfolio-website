@@ -268,11 +268,13 @@ export const ON_SITE: ReadonlySet<BlockType> = new Set<BlockType>([
   "button",
   "gallery",
   "hero",
+  "highlights",
   "image",
   "join",
   "projects",
   "quote",
   "sponsors",
+  "stats",
   "tracks",
   "video",
 ]);
@@ -345,6 +347,8 @@ export const PAGE_FIELDS: Partial<Record<BlockType, { text: readonly string[]; i
   gallery: { text: ["title", "items.*.desc"], images: ["items.*.url"] },
   button: { text: ["title", "buttons.*.label"], images: [] },
   video: { text: ["title", "videos.*.title", "videos.*.caption"], images: [] },
+  // stats value stays panel-only: typing on the page would turn 306 into the text "306".
+  stats: { text: ["title", "items.*.label", "items.*.note"], images: [] },
 };
 
 const pattern = (path: string) => path.replace(/\.\d+(?=\.|$)/g, ".*");

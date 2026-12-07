@@ -10,6 +10,7 @@ import Join from "./Join";
 import ProjectsBlock from "./ProjectsBlock";
 import Quote from "./Quote";
 import Sponsors from "./Sponsors";
+import Stats from "./Stats";
 import TrackCards from "./TrackCards";
 import Video from "./Video";
 
@@ -39,6 +40,7 @@ export const blockComponents: BlockComponents = {
   projects: ProjectsBlock,
   quote: Quote,
   sponsors: Sponsors,
+  stats: Stats,
   tracks: TrackCards,
   video: Video,
 };

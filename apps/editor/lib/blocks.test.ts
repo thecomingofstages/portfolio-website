@@ -47,7 +47,7 @@ describe("blocks", () => {
 });
 
 describe("editing on the page", () => {
-  const COMPONENTS = { hero: "Hero", article: "Article", image: "ImageBlock", quote: "Quote", gallery: "Gallery", button: "ButtonBlock", video: "Video" } as const;
+  const COMPONENTS = { hero: "Hero", article: "Article", image: "ImageBlock", quote: "Quote", gallery: "Gallery", button: "ButtonBlock", video: "Video", stats: "Stats" } as const;
 
   it("knows exactly the fields the client marks with data-field", () => {
     for (const [type, file] of Object.entries(COMPONENTS)) {
