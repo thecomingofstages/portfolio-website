@@ -44,7 +44,6 @@ Server values are Worker settings: **secrets** are set with `npx wrangler secret
 | `REVALIDATE_URL` | server | var | Where to tell Next.js a page changed. Set in the Cloudflare dashboard, not in `wrangler.jsonc` |
 | `API_URL` | client | env | The server's base URL (the Worker's URL) |
 | `REVALIDATE_SECRET` | client | env | Checks calls to `/api/revalidate` |
-| `MEDIA_BASE_URL` | client | env | The same bucket URL, allowed for `next/image` (read at build time: a build variable in the Cloudflare dashboard) |
 | `API_URL` | editor | env | The server's base URL, for the admin API (see [EDITOR.md](EDITOR.md)) |
 | `ADMIN_TOKEN` | editor | secret | A hand-made admin JWT, kept on the editor's server |
 | `SITE_URL` | editor | env | The public site's base URL, for "View on site" links |

@@ -1,7 +1,7 @@
 import Image, { type ImageProps } from "next/image";
 
 export type MediaProps = Omit<ImageProps, "src" | "alt"> & {
-  /** An image URL, normally from the R2 media bucket (MEDIA_BASE_URL). */
+  /** An image URL, normally from the R2 media bucket. */
   src: string | null | undefined;
   /** Required. Use "" only for images that are purely decorative. */
   alt: string;
@@ -13,7 +13,7 @@ export function isImageUrl(src: string | null | undefined): src is string {
 }
 
 /**
- * Every image on the site goes through Media: next/image (resized, lazy-loaded)
+ * Every image on the site goes through Media: next/image (lazy-loaded, served as uploaded)
  * with a required alt. A missing image, or a `<...>` placeholder from the
  * fixtures, renders as an empty frame of the same size instead of failing.
  */

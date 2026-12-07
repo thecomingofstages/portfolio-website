@@ -164,7 +164,6 @@ Home (`/`), the project list (`/projects`) and Apply info (`/join`) render per r
 | ------------------- | ---------------------------------------------------------------------------------- |
 | `API_URL`           | The Express server's base URL                                                      |
 | `REVALIDATE_SECRET` | The same value as on the server                                                    |
-| `MEDIA_BASE_URL`    | The R2 media bucket's public URL, allowed in `next.config` `images.remotePatterns` |
 | `USE_FIXTURES`      | `true` serves the fixtures instead of calling `API_URL` (see below)                |
 | `EDITOR_ORIGIN`     | The editor's origins, comma-separated, e.g. `https://<editor>,http://localhost:3001`, which may use edit mode. Unset: `/edit` is a 404 |
 
@@ -179,7 +178,7 @@ The editor ([EDITOR.md](EDITOR.md) "Editing on the page") frames `/edit?page=hom
 
 ### Images
 
-All uploaded images come from the R2 media bucket at `MEDIA_BASE_URL`. They are shown with `next/image`, so they are resized and lazy-loaded.
+All uploaded images come from the R2 media bucket. They are shown with `next/image`, lazy-loaded but **not resized**: `images.unoptimized` is on, because resizing inside the Worker goes over the free plan's 10 ms CPU limit (Error 1102). Upload web-sized pictures (about 1600px on the long side), not camera originals.
 
 ### Embeds
 
