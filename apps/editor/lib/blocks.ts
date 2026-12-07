@@ -268,11 +268,13 @@ export const ON_SITE: ReadonlySet<BlockType> = new Set<BlockType>([
   "button",
   "gallery",
   "hero",
+  "highlights",
   "image",
   "join",
   "projects",
   "quote",
   "sponsors",
+  "stats",
   "tracks",
   "video",
 ]);
