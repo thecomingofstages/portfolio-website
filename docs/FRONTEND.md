@@ -100,7 +100,7 @@ types/api.ts                         response types, matching API.md
 
 | Block     | Component     | Notes                                                                                                                                                                                                                                                                             |
 | --------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hero`    | `Hero`        | `media_kind`: image, video or slideshow. A slideshow runs `media_url` and then `slides`, `slide_seconds` per slide (`null` = the client's default, 5 seconds). When the device asks for reduced motion, it shows `media_url` only. Shows `title`, `subtitle` and `buttons` at the bottom left. Full-bleed, about 85% of the window height, media covering it. **Home banner:** on Home, a Hero as the first block shows the TCOS logo (`/logo.png`) large in the centre, then `subtitle` and `buttons`, centred, over the same media; `title` is the page's heading for screen readers only. The editor keeps it first |
+| `hero`    | `Hero`        | `media_kind`: image, video or slideshow. A slideshow runs `media_url` and then `slides`, `slide_seconds` per slide (`null` = the client's default, 5 seconds). When the device asks for reduced motion, it shows `media_url` only. Shows `title`, `subtitle` and `buttons` at the bottom left. Full-bleed, filling the window from under the Nav to the bottom edge (at least 28rem), media covering it (project lead, 7 Dec 2026). **Home banner:** on Home, a Hero as the first block shows the TCOS logo (`/logo.png`) large in the centre, then `subtitle` and `buttons`, centred, over the same media; `title` is the page's heading for screen readers only. The editor keeps it first |
 | `article` | `Article`     | `body` is Markdown, rendered without raw HTML. `image` goes on `image_side`                                                                                                                                                                                                       |
 | `image`   | `ImageBlock`  | `size`: normal, or large (full width, e.g. the team photo). `caption`, `credit`                                                                                                                                                                                                   |
 | `quote`   | `Quote`       | `text`, `who`, `role`, `background_image` or `background_color`. Full-bleed, `background_image` covering it                                                                                                                                                                       |
@@ -270,12 +270,15 @@ The Nav and every page use the same width, centred. Exceptions: the Hero and Quo
 
 ### Type
 
-| Use                              | Font    | Size and weight (from the enrollment site) |
-| -------------------------------- | ------- | ------------------------------------------ |
-| Page title (h1)                  | Prompt  | 36px, 800                                  |
-| Section heading (h2)             | Prompt  | 30px, 700                                  |
-| Card title (h3)                  | Prompt  | 20px, 600                                  |
-| Body text, UI text, buttons, nav | Sarabun | 16–18px                                    |
+Sizes grow from 1024px up, as the enrollment site's hero title does (`text-4xl lg:text-6xl`). Project lead, 7 Dec 2026.
+
+| Use                              | Font    | Below 1024px | From 1024px | Weight |
+| -------------------------------- | ------- | ------------ | ----------- | ------ |
+| Page title (h1), home slogan     | Prompt  | 36px         | 60px        | 800    |
+| Section heading (h2)             | Prompt  | 30px         | 36px        | 700    |
+| Card title (h3)                  | Prompt  | 20px         | 24px        | 600    |
+| Body text, UI text, buttons, nav | Sarabun | 16px         | 18px        |        |
+| Large body text (`text-body-lg`) | Sarabun | 18px         | 20px        |        |
 
 - Load both with `next/font/google`, with the `thai` and `latin` subsets.
 - The enrollment site uses Geist for body text. Geist has no Thai letters, so this site uses Sarabun instead; most of its text is Thai.
