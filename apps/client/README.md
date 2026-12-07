@@ -35,8 +35,7 @@ GitHub Actions runs these on every push and pull request that touches
   - Root directory: `apps/client`
   - Build command: `npx opennextjs-cloudflare build`
   - Deploy command: `npx opennextjs-cloudflare deploy`
-  - Build variables: `MEDIA_BASE_URL` once the media bucket exists, and
-    `USE_FIXTURES=true` until the server is deployed.
+  - Build variables: `USE_FIXTURES=true` until the server is deployed.
 - **Pull request previews (GitHub Actions):** the `preview` job in
   [client.yml](../../.github/workflows/client.yml) runs `npx wrangler preview` for
   each pull request. The Preview URL is behind the **View deployment** button on
