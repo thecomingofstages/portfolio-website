@@ -15,10 +15,6 @@
       "service": "portfolio-website",
     },
   ],
-  "images": {
-    // next/image optimisation through Cloudflare Images
-    "binding": "IMAGES",
-  },
   "observability": {
     "enabled": true,
   },
