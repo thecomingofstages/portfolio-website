@@ -98,8 +98,8 @@ export default function Hero({ block, home = false }: BlockProps<"hero"> & { hom
   }, [videoPlays, paused]);
 
   return (
-    // At least 85% of the screen (28rem on short screens), and taller when the text needs it: never cut off.
-    <section className="hero-banner full-bleed relative grid min-h-[max(85svh,28rem)] overflow-hidden bg-card-bg">
+    // Fills the screen under the Nav (28rem on short screens), and taller when the text needs it: never cut off.
+    <section className="hero-banner full-bleed relative grid min-h-[max(calc(100svh-var(--nav-height)),28rem)] overflow-hidden bg-card-bg">
       {kind === "video" ? (
         isImageUrl(media_url) ? (
           <video

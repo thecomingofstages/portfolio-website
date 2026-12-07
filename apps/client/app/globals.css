@@ -24,6 +24,21 @@
   --red: #ffb4ab;
   /* TODO(background image): set to url("/background.jpg") once the file is in public/. */
   --background-image: none;
+  /* Nav (components/Nav.tsx): 40px logo + 2×4px + 2×12px padding + 1px border; one row at every width. */
+  --nav-height: calc(4.5rem + 1px);
+  /* Font sizes (FRONTEND.md "Type"): phones and tablets, then from 1024px up, as on the enrollment site. */
+  --size-h1: 36px;
+  --size-h2: 30px;
+  --size-h3: 20px;
+  --size-body: 16px;
+  --size-body-lg: 18px;
+  @media (width >= 1024px) {
+    --size-h1: 60px;
+    --size-h2: 36px;
+    --size-h3: 24px;
+    --size-body: 18px;
+    --size-body-lg: 20px;
+  }
   color-scheme: dark;
 }
 
@@ -48,12 +63,12 @@
   --font-body: var(--font-sarabun);
   --font-sans: var(--font-sarabun);
 
-  /* Font sizes (FRONTEND.md "Type"): text-h1, text-h2, text-h3, text-body, text-body-lg */
-  --text-h1: 36px;
-  --text-h2: 30px;
-  --text-h3: 20px;
-  --text-body: 16px;
-  --text-body-lg: 18px;
+  /* Font sizes: text-h1, text-h2, text-h3, text-body, text-body-lg; they grow from 1024px up (:root above). */
+  --text-h1: var(--size-h1);
+  --text-h2: var(--size-h2);
+  --text-h3: var(--size-h3);
+  --text-body: var(--size-body);
+  --text-body-lg: var(--size-body-lg);
 
   /* Shapes */
   --radius-button: 2px;

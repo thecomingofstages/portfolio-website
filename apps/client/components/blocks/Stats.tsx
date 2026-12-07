@@ -15,7 +15,7 @@ export default function Stats({ block }: BlockProps<"stats">) {
       <ul className="grid gap-4 md:grid-cols-3">
         {items.map((item, i) => (
           <li key={i} className="flex flex-col gap-1 rounded-card bg-card-bg p-6">
-            <span className="font-heading text-h1">
+            <span className="font-heading text-h1 break-words">
               {typeof item.value === "number" ? item.value.toLocaleString("th-TH") : item.value}
             </span>
             <span data-field={`items.${i}.label`} className="text-body-lg">
