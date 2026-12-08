@@ -125,7 +125,12 @@ export default function Shelf({
 
   const selectedProject = displayedProjects[activeIndex] ?? null;
   // A click anywhere on the stage (the centre card or the background) follows the link below it.
-  const openSelected = () => linkRef.current?.click();
+  const openSelected = (e?: React.MouseEvent) => {
+    const link = linkRef.current;
+    // A faked click drops Ctrl/⌘, so open the new tab ourselves.
+    if (link && (e?.ctrlKey || e?.metaKey)) window.open(link.href, "_blank", "noopener");
+    else link?.click();
+  };
   const selectedYearText = selectedProject ? formatYear(selectedProject.start_date) : null;
   const selectedDateText = selectedProject ? formatDate(selectedProject.start_date) : "";
 

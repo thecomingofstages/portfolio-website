@@ -114,21 +114,29 @@ describe("Shelf", () => {
       if (a) { e.preventDefault(); opened.push(a.getAttribute("href")!); }
     };
     document.addEventListener("click", record);
-    const listbox = screen.getByRole("listbox");
-    const [centre, side] = screen.getAllByRole("option");
+    try {
+      const listbox = screen.getByRole("listbox");
+      const [centre, side] = screen.getAllByRole("option");
 
-    fireEvent.click(side);
-    expect(opened).toEqual([]);
-    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
+      fireEvent.click(side);
+      expect(opened).toEqual([]);
+      expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
 
-    fireEvent.click(side);
-    expect(opened).toEqual([`/projects/${NO_YEARBOOK_SLUG}`]);
-    fireEvent.click(centre);
-    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
-    fireEvent.click(listbox);
-    fireEvent.keyDown(listbox, { key: "Enter" });
-    expect(opened.slice(1)).toEqual([`/projects/${TCOS2_SLUG}`, `/projects/${TCOS2_SLUG}`]);
-    document.removeEventListener("click", record);
+      fireEvent.click(side);
+      expect(opened).toEqual([`/projects/${NO_YEARBOOK_SLUG}`]);
+      fireEvent.click(centre);
+      expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+      fireEvent.click(listbox);
+      fireEvent.keyDown(listbox, { key: "Enter" });
+      expect(opened.slice(1)).toEqual([`/projects/${TCOS2_SLUG}`, `/projects/${TCOS2_SLUG}`]);
+      const open = vi.spyOn(window, "open").mockReturnValue(null);
+      fireEvent.click(listbox, { ctrlKey: true });
+      expect(open).toHaveBeenCalledWith(expect.stringContaining(`/projects/${TCOS2_SLUG}`), "_blank", "noopener");
+      expect(opened).toHaveLength(3);
+      open.mockRestore();
+    } finally {
+      document.removeEventListener("click", record);
+    }
   });
 
   it("shows See all link when showSeeAll is on", () => {
