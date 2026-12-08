@@ -10,7 +10,7 @@ const SPEED = 0.5;
 
 /**
  * Many images (docs/DATABASE.md "gallery"); on a project page the server puts the project's
- * `pics` first (docs/API.md). Two brick rows of equal 3:2 tiles that scroll themselves back and forth until
+ * `pics` first (docs/API.md). Four brick rows of small, equal 3:2 tiles that scroll themselves back and forth until
  * the visitor touches, wheels, drags or tabs into it, then scrolls by hand only. Reduced motion:
  * it never moves on its own. A click shows the image full screen, with its `desc`.
  */
@@ -55,10 +55,10 @@ export default function Gallery({ block }: BlockProps<"gallery">) {
         onWheel={stop}
         onTouchStart={stop}
         onFocus={stop}
-        className="grid auto-cols-60 grid-flow-col grid-rows-2 gap-3 overflow-x-auto pb-2 md:auto-cols-80"
+        className="grid auto-cols-40 grid-flow-col grid-rows-4 gap-2 overflow-x-auto pb-2 md:auto-cols-48 md:gap-3"
       >
         {items.map((item, index) => (
-          // Items fill columns top-down, so every even child sits in the second row: shifting it half a tile makes the brick pattern.
+          // Items fill columns top-down, so every even child sits in the second or fourth row: shifting it half a tile makes the brick pattern.
           <li key={`${item.url}-${index}`} className="aspect-[3/2] even:translate-x-1/2">
             <button
               type="button"
