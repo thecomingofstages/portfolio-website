@@ -15,7 +15,7 @@ export default function Quote({ block }: BlockProps<"quote">) {
   return (
     <div className="flex flex-col gap-6 py-8">
       {title ? <h2 data-field="title">{title}</h2> : null}
-      <figure className="full-bleed relative flex min-h-80 items-center overflow-hidden bg-card-bg">
+      <figure className="full-bleed relative flex min-h-96 items-center overflow-hidden bg-card-bg">
         {background_image ? (
           <>
             <Media
@@ -30,8 +30,8 @@ export default function Quote({ block }: BlockProps<"quote">) {
             <div aria-hidden="true" className="absolute inset-0 bg-background/75" />
           </>
         ) : null}
-        <div className="page-width relative flex flex-col gap-4 py-12 md:py-16">
-          <blockquote className="font-heading text-h3">
+        <div className="page-width relative flex flex-col gap-6 py-16 md:py-24">
+          <blockquote className="font-heading text-h2 font-light italic leading-relaxed">
             <p data-field="text">{text}</p>
           </blockquote>
           <figcaption className="flex flex-col">

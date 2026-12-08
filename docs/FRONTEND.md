@@ -92,8 +92,8 @@ types/api.ts                         response types, matching API.md
 | `Layout`        | Page shell with `Nav`                                                                                                                                                                                                                                  |
 | `Nav`           | Static: TCOS (→ `/`), Projects (→ `/projects`), Tracks (→ `/tracks`), Join (→ `/join`)                                                                                                                                                                 |
 | `BlockRenderer` | Takes a page's `blocks` and renders the component for each `type`. Skips unknown types and types from sprints not built yet                                                                                                                            |
-| `ProjectHeader` | The fixed header on a project page: `name`, `start_date`–`end_date`, `venue`, `pics[0]`. Sprint 3 adds the Yearbook button (only when `is_yearbook_shown`)                                                                                             |
-| `Shelf`         | The bookshelf: one spine per project (`cover`), the selected one larger in the middle, its `name` and year on one line and `summary` below, ← → to move, click opens the project page. Props turn on the year filter and the reverse toggle (on for `/projects`, off on Home) and a "See all" link (Home) |
+| `ProjectHeader` | The fixed header on a project page: `name`, `start_date`–`end_date`, `venue`, `pics` (or `[cover]` when `pics` is empty) as a slideshow (5 seconds per picture, with a pause button; with reduced motion it shows `pics[0]` only; project lead, 7 Dec 2026). Sprint 3 adds the Yearbook button (only when `is_yearbook_shown`)                                                                                             |
+| `Shelf`         | The bookshelf: one square card per project showing its `cover`, the selected one larger in the middle, over the selected `cover` darkened across the whole shelf (project lead, 8 Dec 2026), its `name` and year on one line and `summary` below, ← → to move, click opens the project page. Props turn on the year filter and the reverse toggle (on for `/projects`, off on Home) and a "See all" link (Home) |
 | `Media`         | Shows an image from a URL, with `alt`                                                                                                                                                                                                                  |
 
 ### Content blocks (sprint 1)
@@ -103,8 +103,8 @@ types/api.ts                         response types, matching API.md
 | `hero`    | `Hero`        | `media_kind`: image, video or slideshow. A slideshow runs `media_url` and then `slides`, `slide_seconds` per slide (`null` = the client's default, 5 seconds). When the device asks for reduced motion, it shows `media_url` only. Shows `title`, `subtitle` and `buttons` at the bottom left. Full-bleed, filling the window from under the Nav to the bottom edge (at least 28rem), media covering it (project lead, 7 Dec 2026). **Home banner:** on Home, a Hero as the first block shows the TCOS logo (`/logo.png`) large in the centre, then `subtitle` and `buttons`, centred, over the same media; `title` is the page's heading for screen readers only. The editor keeps it first |
 | `article` | `Article`     | `body` is Markdown, rendered without raw HTML. `image` goes on `image_side`                                                                                                                                                                                                       |
 | `image`   | `ImageBlock`  | `size`: normal, or large (full width, e.g. the team photo). `caption`, `credit`                                                                                                                                                                                                   |
-| `quote`   | `Quote`       | `text`, `who`, `role`, `background_image` or `background_color`. Full-bleed, `background_image` covering it                                                                                                                                                                       |
-| `gallery` | `Gallery`     | `items[]` with `desc` under each. The Artwork gallery uses the same component                                                                                                                                                                                                     |
+| `quote`   | `Quote`       | `text`, `who`, `role`, `background_image` or `background_color`. Full-bleed, `background_image` covering it. `text` in Prompt 300 italic at the h2 size, loose line height, in a tall band (project lead, 8 Dec 2026)                                                                                                                                                                       |
+| `gallery` | `Gallery`     | `items[]`, on a project page after the project's `pics` (filled in by the server). A horizontal masonry strip of alternating tile sizes that scrolls itself back and forth until the visitor touches, wheels or tabs into it, then scrolls by hand; with reduced motion it never moves on its own. A click shows the image full screen with its `desc`; a click, ✕ or Esc closes it (project lead, 8 Dec 2026). The Artwork gallery uses the same component                                                                                                                                                                                                     |
 | `video`   | `Video`       | One embed per `videos[]` item, by `provider` (see [Embeds](#embeds))                                                                                                                                                                                                              |
 | `button`  | `ButtonBlock` | `buttons[]` with `style` and `align`; `mailto:` links work as they are                                                                                                                                                                                                            |
 | `stats`   | `Stats`       | `items[]`: `value`, `label`, `note`                                                                                                                                                                                                                                               |
@@ -270,13 +270,13 @@ The Nav and every page use the same width, centred. Exceptions: the Hero and Quo
 
 ### Type
 
-Sizes grow from 1024px up, as the enrollment site's hero title does (`text-4xl lg:text-6xl`). Project lead, 7 Dec 2026.
+Sizes grow from 1024px up, as the enrollment site's hero title does (`text-4xl lg:text-6xl`). Project lead, 7 Dec 2026. Prompt is set light (300–500), project lead, 8 Dec 2026.
 
 | Use                              | Font    | Below 1024px | From 1024px | Weight |
 | -------------------------------- | ------- | ------------ | ----------- | ------ |
-| Page title (h1), home slogan     | Prompt  | 36px         | 60px        | 800    |
-| Section heading (h2)             | Prompt  | 30px         | 36px        | 700    |
-| Card title (h3)                  | Prompt  | 20px         | 24px        | 600    |
+| Page title (h1), home slogan     | Prompt  | 36px         | 60px        | 500    |
+| Section heading (h2)             | Prompt  | 30px         | 36px        | 500    |
+| Card title (h3)                  | Prompt  | 20px         | 24px        | 400    |
 | Body text, UI text, buttons, nav | Sarabun | 16px         | 18px        |        |
 | Large body text (`text-body-lg`) | Sarabun | 18px         | 20px        |        |
 

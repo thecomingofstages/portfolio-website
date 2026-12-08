@@ -291,7 +291,7 @@ export type ProjectPage = {
   start_date: IsoDate;
   end_date: IsoDate | null;
   venue: string | null;
-  /** At most one item: pics[0]. */
+  /** All of the project's pictures, shown as a slideshow. */
   pics: Url[];
   is_yearbook_shown: boolean;
   blocks: Block[];

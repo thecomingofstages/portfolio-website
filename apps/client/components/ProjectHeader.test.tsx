@@ -57,6 +57,12 @@ describe("ProjectHeader", () => {
     expect(placeholder.tagName).not.toBe("IMG");
   });
 
+  it("shows every pic as a slideshow, one visible at a time", () => {
+    const { container } = render(<ProjectHeader project={{ ...baseProject, pics: ["/a.webp", "/b.webp"] }} />);
+    expect(container.querySelectorAll("img")).toHaveLength(2);
+    expect(screen.getAllByRole("img", { name: baseProject.name })).toHaveLength(1);
+  });
+
   it("does not render the yearbook button (task 3.8)", () => {
     render(<ProjectHeader project={baseProject} />);
     expect(screen.queryByRole("link", { name: /yearbook/i })).toBeNull();

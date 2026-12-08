@@ -35,7 +35,7 @@ export default function Timeline({ timeline }: TimelineProps) {
   return (
     <section className="flex w-full flex-col gap-6 rounded-card border border-border bg-card-bg p-6 sm:py-8">
       {/* Section heading */}
-      <h3 className="font-heading text-h3 font-semibold text-foreground">{LABELS.heading}</h3>
+      <h3 className="font-heading text-h3 text-foreground">{LABELS.heading}</h3>
 
       <ol className="flex flex-col">
         {timeline.map((event, index) => {
@@ -94,7 +94,7 @@ export default function Timeline({ timeline }: TimelineProps) {
               >
                 {/* event_name */}
                 {eventName ? (
-                  <p className="font-heading text-h3 font-semibold text-foreground break-words">
+                  <p className="font-heading text-h3 font-normal text-foreground break-words">
                     {eventName}
                   </p>
                 ) : null}

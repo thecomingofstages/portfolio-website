@@ -46,7 +46,7 @@ export default function RoundCard({ round }: RoundCardProps) {
               {project_name}
             </p>
           ) : null}
-          <h2 className="font-heading text-h2 font-bold text-foreground break-words">
+          <h2 className="font-heading text-h2 text-foreground break-words">
             {title}
           </h2>
           {dates ? (

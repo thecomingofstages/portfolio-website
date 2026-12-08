@@ -15,7 +15,7 @@ export default function TrackCards({ block }: BlockProps<"tracks">) {
 
   return (
     <div className="flex flex-col gap-6 py-6 md:gap-8 md:py-8">
-      {title ? <h2 className="font-heading text-h2 font-bold text-foreground">{title}</h2> : null}
+      {title ? <h2 className="font-heading text-h2 text-foreground">{title}</h2> : null}
 
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         {tracks.map((track) => (
@@ -35,7 +35,7 @@ export default function TrackCards({ block }: BlockProps<"tracks">) {
                   className="object-cover"
                 />
               </div>
-              <h3 className="p-3 font-heading text-h3 font-semibold text-foreground break-words md:p-4">
+              <h3 className="p-3 font-heading text-h3 text-foreground break-words md:p-4">
                 {track.display_name}
               </h3>
             </Link>

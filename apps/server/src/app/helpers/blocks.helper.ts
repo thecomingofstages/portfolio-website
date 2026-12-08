@@ -132,6 +132,13 @@ async function fillBlock(load: Loader, ctx: BlockContext, block: PublicBlock): P
       return { ...block, highlights: capped(projects.flatMap((p) => publicHighlights(p.highlights)), fields.limit) };
     }
 
+    case "gallery": {
+      // On a project page the project's pics come first, then the block's own items (docs/API.md).
+      if (ctx.kind !== "project") return block;
+      const pics = (ctx.project.pics ?? []).map((url) => ({ url, alt: ctx.project.name, desc: null }));
+      return { ...block, items: [...pics, ...(Array.isArray(fields.items) ? fields.items : [])] };
+    }
+
     default:
       return block; // content blocks
   }

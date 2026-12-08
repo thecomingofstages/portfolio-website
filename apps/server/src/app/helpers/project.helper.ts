@@ -13,7 +13,7 @@ export const firstPic = (pics: readonly string[] | null | undefined): string[] =
 
 const cardFields = { slug: 1, name: 1, start_date: 1, summary: 1, cover: 1, pics: 1 } as const;
 
-/** A shelf card. `cover` is the shelf's picture only; the project page header keeps `pics[0]`. */
+/** A shelf card. `cover` is the shelf's picture only; the project page header shows `pics`. */
 export function toProjectCard(p: Pick<ProjectDoc, "slug" | "name" | "start_date" | "summary" | "cover" | "pics">) {
   return {
     slug: p.slug,
@@ -44,7 +44,8 @@ export async function getProjectPage(m: Models, slug: string, now: Date = new Da
     start_date: p.start_date,
     end_date: p.end_date ?? null,
     venue: p.venue ?? null,
-    pics: firstPic(p.pics),
+    // All of them for the header slideshow; the cover when there are none (docs/API.md).
+    pics: p.pics?.length ? p.pics : p.cover ? [p.cover] : [],
     is_yearbook_shown: p.is_yearbook_shown === true,
     blocks: await fillBlocks(m, p.blocks, { kind: "project", project: p }, now),
   };

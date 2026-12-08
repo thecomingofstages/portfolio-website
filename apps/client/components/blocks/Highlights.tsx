@@ -15,7 +15,7 @@ export default function Highlights({ block }: BlockProps<"highlights">) {
 
   return (
     <div className="flex flex-col gap-6 py-6 md:gap-8 md:py-8">
-      {title ? <h2 className="font-heading text-h2 font-bold text-foreground">{title}</h2> : null}
+      {title ? <h2 className="font-heading text-h2 text-foreground">{title}</h2> : null}
 
       <ul className="grid gap-6 md:grid-cols-2">
         {highlights.map((highlight, index) => {
@@ -49,7 +49,7 @@ export default function Highlights({ block }: BlockProps<"highlights">) {
                 ) : null}
 
                 <div className="flex flex-col gap-2 p-4 md:p-6">
-                  <h3 className="font-heading text-h3 font-semibold text-foreground break-words">{event_name}</h3>
+                  <h3 className="font-heading text-h3 text-foreground break-words">{event_name}</h3>
                   {dateText || venue ? (
                     <p className="font-body text-body text-muted">
                       {dateText ? <time dateTime={date ?? undefined}>{dateText}</time> : null}

@@ -14,7 +14,7 @@ export default function TrackPopup({ track }: { track: TrackDetail }) {
 
   return (
     <article className="flex flex-col gap-6">
-      <h1 className="font-heading text-h1 font-bold text-foreground break-words">{display_name}</h1>
+      <h1 className="font-heading text-h1 text-foreground break-words">{display_name}</h1>
 
       {pics.length > 0 ? <Pictures pics={pics} sizes="(min-width: 768px) 40vw, 90vw" /> : null}
 
@@ -23,7 +23,7 @@ export default function TrackPopup({ track }: { track: TrackDetail }) {
       {achievements.length > 0 ? (
         <section className="flex flex-col gap-4">
           {/* TODO(achievements heading wording): the docs give no heading text. */}
-          <h2 className="font-heading text-h2 font-bold text-foreground">{"<...>"}</h2>
+          <h2 className="font-heading text-h2 text-foreground">{"<...>"}</h2>
           <ul className="flex flex-col gap-4">
             {achievements.map((achievement, index) => (
               <li key={`${achievement.project_name}-${achievement.year ?? "none"}-${index}`}>
@@ -42,7 +42,7 @@ function AchievementItem({ achievement }: { achievement: Achievement }) {
 
   return (
     <div className="flex flex-col gap-3 rounded-card border border-border bg-card-bg p-4 md:p-5">
-      <p className="flex flex-wrap gap-x-3 font-heading text-h3 font-semibold text-foreground">
+      <p className="flex flex-wrap gap-x-3 font-heading text-h3 font-normal text-foreground">
         {year !== null ? <span className="text-accent">{year}</span> : null}
         {/* The project's name is plain text, never a link (docs/DATABASE.md "tracks"). */}
         <span className="break-words">{project_name}</span>

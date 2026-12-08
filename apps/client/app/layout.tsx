@@ -6,7 +6,8 @@ import "./globals.css";
 
 const prompt = Prompt({
   subsets: ["thai", "latin"],
-  weight: ["600", "700", "800"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-prompt",
 });

@@ -136,7 +136,7 @@ export default function Shelf({
       {/* Header section: Title, Controls, or See all link */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         {title ? (
-          <h2 className="font-heading text-h2 font-bold text-foreground">{title}</h2>
+          <h2 className="font-heading text-h2 text-foreground">{title}</h2>
         ) : (
           <div />
         )}
@@ -234,6 +234,14 @@ export default function Shelf({
               perspectiveOrigin: "50% 50%", // Straight eye-level front view
             }}
           >
+            {/* The selected cover fills the stage behind the cards, darkened (FRONTEND.md "Shelf"). */}
+            {selectedProject?.cover ? (
+              <>
+                <Media key={selectedProject.cover} src={selectedProject.cover} alt="" fill sizes="100vw" className="object-cover" />
+                <div aria-hidden="true" className="absolute inset-0 bg-background/75" />
+              </>
+            ) : null}
+
             {/* Ambient golden stage spotlight behind active center card */}
             <div
               aria-hidden="true"
@@ -268,7 +276,7 @@ export default function Shelf({
                 const translateX =
                   offset === 0
                     ? 0
-                    : Math.sign(offset) * (96 + (absOffset - 1) * 64);
+                    : Math.sign(offset) * (120 + (absOffset - 1) * 72);
                 const translateZ = -absOffset * 36;
                 const scale =
                   offset === 0
@@ -285,8 +293,8 @@ export default function Shelf({
                     onClick={() => selectProjectIndex(index)}
                     className={`absolute cursor-pointer flex flex-col items-center justify-center rounded-[var(--radius-card)] transition-all duration-1200 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-accent`}
                     style={{
-                      width: "195px",
-                      height: "280px",
+                      width: "240px",
+                      height: "240px",
                       transform: `translateX(${translateX}px) translateZ(${translateZ}px) scale(${scale})`,
                       transformStyle: "preserve-3d",
                       zIndex: isSelected ? 50 : 40 - Math.min(30, Math.round(absOffset)),
@@ -307,7 +315,7 @@ export default function Shelf({
                           src={cover}
                           alt={project.name}
                           fill
-                          sizes={isSelected ? "(min-width: 768px) 240px, 195px" : "150px"}
+                          sizes="240px"
                           className="object-cover"
                         />
                       ) : (
@@ -347,7 +355,7 @@ export default function Shelf({
                   href={`/projects/${encodeURIComponent(selectedProject.slug)}`}
                   className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-button focus-visible:outline-2 focus-visible:outline-accent"
                 >
-                  <span className="min-w-0 font-heading text-body md:text-h3 font-bold text-foreground transition-colors group-hover:text-accent text-center break-words line-clamp-2">
+                  <span className="min-w-0 font-heading text-body md:text-h3 font-medium text-foreground transition-colors group-hover:text-accent text-center break-words line-clamp-2">
                     {selectedProject.name}
                   </span>
                   {(selectedYearText ?? selectedDateText) && (

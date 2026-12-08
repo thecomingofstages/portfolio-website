@@ -24,7 +24,7 @@ const MEDIA_CLASS = "object-cover";
  * True when the device asks for reduced motion; follows changes to the setting. Starts as `null`
  * (not known yet, and always on the server), so nothing moves before the setting is read.
  */
-function useReducedMotion(): boolean | null {
+export function useReducedMotion(): boolean | null {
   return useSyncExternalStore(subscribeReducedMotion, readReducedMotion, () => null);
 }
 
@@ -39,7 +39,7 @@ function readReducedMotion(): boolean {
   return typeof window.matchMedia === "function" && window.matchMedia(REDUCED_MOTION).matches;
 }
 
-function PauseButton({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
+export function PauseButton({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
   // TODO(hero pause label): the docs give no wording for this button; the English label follows Shelf's.
   return (
     <button
@@ -160,7 +160,7 @@ export default function Hero({ block, home = false }: BlockProps<"hero"> & { hom
         ) : null}
         {subtitle ? (
           // On the home banner the slogan is set in the Header 1 style.
-          <p data-field="subtitle" className={home ? "font-heading text-h1 leading-tight font-extrabold" : "text-body-lg text-muted"}>
+          <p data-field="subtitle" className={home ? "font-heading text-h1 leading-tight font-medium" : "text-body-lg text-muted"}>
             {subtitle}
           </p>
         ) : null}

@@ -52,7 +52,7 @@ export default function PositionList({ positions }: PositionListProps) {
   return (
     <section className="flex flex-col gap-4">
       {/* TODO(positions wording): the docs do not specify the exact labels for position flags or audition fields; using "<...>" until confirmed. */}
-      <h3 className="font-heading text-h3 font-semibold text-foreground">
+      <h3 className="font-heading text-h3 text-foreground">
         ตำแหน่งที่เปิดรับ
       </h3>
       <ul className="flex flex-col gap-4">
@@ -94,7 +94,7 @@ export default function PositionList({ positions }: PositionListProps) {
                   </p>
                 ) : null}
 
-                <h3 className="font-heading text-h3 font-semibold text-foreground">
+                <h3 className="font-heading text-h3 text-foreground">
                   {position.title}
                 </h3>
               </div>
@@ -143,7 +143,7 @@ export default function PositionList({ positions }: PositionListProps) {
               {showAudition ? (
                 <div className="flex flex-col gap-3 rounded-card bg-background/40 p-5">
                   {/* Audition section heading */}
-                  <h4 className="font-heading text-body-lg font-semibold text-accent">
+                  <h4 className="font-heading text-body-lg font-medium text-accent">
                     {"คลิปประกอบการสมัคร"}
                   </h4>
 
