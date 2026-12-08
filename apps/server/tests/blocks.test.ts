@@ -218,6 +218,20 @@ describe("other blocks", () => {
     expect(onHome("gallery").items).toEqual(items);
   });
 
+  it("gallery: each image once; an item beats a project pic with the same url", async () => {
+    const items = [
+      { url: "https://media.test/2.webp", alt: "<item alt>", desc: "<...>" },
+      { url: "https://media.test/g.webp", alt: "<...>", desc: null },
+      { url: "https://media.test/g.webp", alt: "<again>", desc: null },
+    ];
+    const onProject = await projectPage("new", [block("gallery", { items })]);
+    expect(onProject("gallery").items).toEqual([
+      { url: "https://media.test/new.webp", alt: "<new>", desc: null },
+      items[0],
+      items[1],
+    ]);
+  });
+
   it("limit: 0 gives an empty list", async () => {
     const get = await home([block("projects", { limit: 0 })]);
     expect(get("projects").projects).toEqual([]);

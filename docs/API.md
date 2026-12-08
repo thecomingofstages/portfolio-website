@@ -90,7 +90,7 @@ No token. Read-only. Shown items only. A hidden or missing document returns `404
 
 ### Filling in data blocks
 
-`/api/pages/home` and `/api/projects/:slug` replace each data block's pointer with its data. That way a page is one call and the components never fetch. Content blocks pass through unchanged, except `gallery` on a project page: its `items` start with the project's `pics`, each as `{ url, alt: <project name>, desc: null }`, then the block's own items (project lead, 8 Dec 2026).
+`/api/pages/home` and `/api/projects/:slug` replace each data block's pointer with its data. That way a page is one call and the components never fetch. Content blocks pass through unchanged, except `gallery` on a project page: its `items` start with the project's `pics`, each as `{ url, alt: <project name>, desc: null }`, then the block's own items. Each image appears once (by `url`): an item replaces a pic with the same `url`, and repeated items are dropped (project lead, 8 Dec 2026).
 
 | Block | Filled with |
 | --- | --- |

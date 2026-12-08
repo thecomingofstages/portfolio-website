@@ -134,9 +134,14 @@ async function fillBlock(load: Loader, ctx: BlockContext, block: PublicBlock): P
 
     case "gallery": {
       // On a project page the project's pics come first, then the block's own items (docs/API.md).
-      if (ctx.kind !== "project") return block;
-      const pics = (ctx.project.pics ?? []).map((url) => ({ url, alt: ctx.project.name, desc: null }));
-      return { ...block, items: [...pics, ...(Array.isArray(fields.items) ? fields.items : [])] };
+      // Each image once: an item beats a pic with the same url, as it carries the alt and desc.
+      const own = (Array.isArray(fields.items) ? fields.items : []) as { url: string }[];
+      const ownUrls = new Set(own.map((i) => i.url));
+      const project = ctx.kind === "project" ? ctx.project : null;
+      const pics = (project?.pics ?? []).filter((url) => !ownUrls.has(url)).map((url) => ({ url, alt: project!.name, desc: null }));
+      const seen = new Set<string>();
+      const items = [...pics, ...own].filter((i) => !seen.has(i.url) && seen.add(i.url));
+      return { ...block, items };
     }
 
     default:
