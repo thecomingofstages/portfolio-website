@@ -15,7 +15,7 @@ export default function Quote({ block }: BlockProps<"quote">) {
   return (
     <div className="flex flex-col gap-6 py-8">
       {title ? <h2 data-field="title">{title}</h2> : null}
-      <figure className="full-bleed relative flex min-h-96 items-center overflow-hidden bg-card-bg">
+      <figure className="full-bleed relative flex min-h-[70svh] items-center overflow-hidden bg-card-bg">
         {background_image ? (
           <>
             <Media

@@ -8,12 +8,9 @@ import type { BlockProps } from ".";
 /** Pixels per frame while the strip moves on its own. */
 const SPEED = 0.5;
 
-/** A repeating pattern of tile shapes, so the masonry alternates: big, wide, small, small, tall. */
-const SHAPES = ["col-span-2 row-span-2", "col-span-2", "", "", "row-span-2"];
-
 /**
  * Many images (docs/DATABASE.md "gallery"); on a project page the server puts the project's
- * `pics` first (docs/API.md). A horizontal masonry strip that scrolls itself back and forth until
+ * `pics` first (docs/API.md). Two brick rows of equal 3:2 tiles that scroll themselves back and forth until
  * the visitor touches, wheels, drags or tabs into it, then scrolls by hand only. Reduced motion:
  * it never moves on its own. A click shows the image full screen, with its `desc`.
  */
@@ -58,10 +55,11 @@ export default function Gallery({ block }: BlockProps<"gallery">) {
         onWheel={stop}
         onTouchStart={stop}
         onFocus={stop}
-        className="grid h-80 grid-flow-col-dense auto-cols-40 grid-rows-2 gap-3 overflow-x-auto md:h-112 md:auto-cols-56"
+        className="grid auto-cols-60 grid-flow-col grid-rows-2 gap-3 overflow-x-auto pb-2 md:auto-cols-80"
       >
         {items.map((item, index) => (
-          <li key={`${item.url}-${index}`} className={SHAPES[index % SHAPES.length]}>
+          // Items fill columns top-down, so every even child sits in the second row: shifting it half a tile makes the brick pattern.
+          <li key={`${item.url}-${index}`} className="aspect-[3/2] even:translate-x-1/2">
             <button
               type="button"
               onClick={() => setOpen(index)}

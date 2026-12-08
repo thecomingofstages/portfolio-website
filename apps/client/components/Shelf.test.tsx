@@ -4,6 +4,7 @@ import Shelf from "./Shelf";
 import { NO_YEARBOOK_SLUG, TCOS2_NAME, TCOS2_SLUG, noYearbookCard, tcos2Card } from "@/fixtures/shared";
 import type { ProjectCard } from "@/types/api";
 
+
 /** Dated copy of the placeholder card so the year filter has a second year. Name stays `<...>`. */
 const olderPlaceholder: ProjectCard = {
   ...noYearbookCard,
@@ -102,6 +103,32 @@ describe("Shelf", () => {
 
     fireEvent.keyDown(listbox, { key: "ArrowLeft" });
     expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+  });
+
+  it("opens the selected project from the centre card, the stage or Enter; a side card only rotates", () => {
+    render(<Shelf projects={mockProjects} />);
+    const opened: string[] = [];
+    // The stage follows the project link; record where each followed click goes.
+    const record = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.("a");
+      if (a) { e.preventDefault(); opened.push(a.getAttribute("href")!); }
+    };
+    document.addEventListener("click", record);
+    const listbox = screen.getByRole("listbox");
+    const [centre, side] = screen.getAllByRole("option");
+
+    fireEvent.click(side);
+    expect(opened).toEqual([]);
+    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
+
+    fireEvent.click(side);
+    expect(opened).toEqual([`/projects/${NO_YEARBOOK_SLUG}`]);
+    fireEvent.click(centre);
+    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+    fireEvent.click(listbox);
+    fireEvent.keyDown(listbox, { key: "Enter" });
+    expect(opened.slice(1)).toEqual([`/projects/${TCOS2_SLUG}`, `/projects/${TCOS2_SLUG}`]);
+    document.removeEventListener("click", record);
   });
 
   it("shows See all link when showSeeAll is on", () => {
