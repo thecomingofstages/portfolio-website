@@ -4,7 +4,8 @@
  *
  * - Dates are ISO 8601 strings.
  * - An optional field the document does not have arrives as `null` (or `[]` for lists).
- * - `pics` on cards and page headers holds at most one URL (`pics[0]`).
+ * - `pics` on cards holds at most one URL (`pics[0]`); the project page header gets all of them,
+ *   or `[cover]` when there are none.
  * - Hidden documents and items never arrive, so there are no `is_shown` flags here.
  */
 
@@ -19,7 +20,7 @@ export type ProjectCard = {
   name: string;
   start_date: IsoDate;
   summary: string | null;
-  /** The shelf's picture: the project's cover, else its pics[0]. Not used on the project page. */
+  /** The shelf's picture: the project's cover, else its pics[0]. */
   cover: Url | null;
 };
 
@@ -291,7 +292,7 @@ export type ProjectPage = {
   start_date: IsoDate;
   end_date: IsoDate | null;
   venue: string | null;
-  /** At most one item: pics[0]. */
+  /** All of the project's pictures, shown as a slideshow; `[cover]` when it has none. */
   pics: Url[];
   is_yearbook_shown: boolean;
   blocks: Block[];

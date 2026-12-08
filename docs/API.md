@@ -82,7 +82,7 @@ No token. Read-only. Shown items only. A hidden or missing document returns `404
 | --- | --- | --- |
 | `GET /api/pages/home` | Home | `pages{key:"home"}`: `title` and shown `blocks`, with each data block filled in |
 | `GET /api/projects` | `/projects` bookshelf | Shown projects, newest first by `start_date`: `slug`, `name`, `start_date`, `summary`, `cover` (the project's `cover`, else `pics[0]`). The year filter and the reverse toggle run in the browser |
-| `GET /api/projects/:slug` | Project page | Fixed header: `name`, `start_date`, `end_date`, `venue`, `pics[0]`, `is_yearbook_shown`. Then shown `blocks`, with each data block filled in |
+| `GET /api/projects/:slug` | Project page | Fixed header: `name`, `start_date`, `end_date`, `venue`, `pics` (all of them, for the header slideshow; `[cover]` when `pics` is empty), `is_yearbook_shown`. Then shown `blocks`, with each data block filled in |
 | `GET /api/projects/:slug/yearbook` | Yearbook | `name`, `pics[0]`, and shown `team` grouped by `dept_key` (`dept_name`, `name`, `nickname`, `position`, `photo` only where allowed). `404` unless `is_yearbook_shown` |
 | `GET /api/tracks` | `/tracks` list | Shown tracks by `order`: `key`, `display_name`, `desc` |
 | `GET /api/tracks/:key` | Track popup | `display_name`, `desc`, `pics`, shown `achievements` (`year`, `text`, `pics`, project `name` as text). An achievement whose project is not shown is left out |
@@ -90,7 +90,7 @@ No token. Read-only. Shown items only. A hidden or missing document returns `404
 
 ### Filling in data blocks
 
-`/api/pages/home` and `/api/projects/:slug` replace each data block's pointer with its data. That way a page is one call and the components never fetch. Content blocks pass through unchanged.
+`/api/pages/home` and `/api/projects/:slug` replace each data block's pointer with its data. That way a page is one call and the components never fetch. Content blocks pass through unchanged, except `gallery` on a project page: its `items` start with the project's `pics`, each as `{ url, alt: <project name>, desc: null }`, then the block's own items. Each image appears once (by `url`): an item replaces a pic with the same `url`, and repeated items are dropped (project lead, 8 Dec 2026).
 
 | Block | Filled with |
 | --- | --- |
@@ -113,8 +113,8 @@ The exact JSON of each public response. The client's `types/api.ts` follows this
 - Field names are the schema's. Response-only keys are marked *(response)* below.
 - **Left out of every public response:** `_id` (documents and list items), `is_shown`, `is_photo_allowed`, `logo_permission`. Only shown things are sent, so the flags carry no information.
 - `photo` is `null` unless `is_photo_allowed`, and `logo` is `null` unless `logo_permission`.
-- **`pics[0]`** is sent as `pics` with at most one item (`[]` when the project has none), so the field keeps its schema name.
-- **`cover`** is only for the shelf (`ProjectCard`). The project page header and the yearbook never use it: they show `pics[0]`, so the two pictures can differ.
+- **`pics[0]`** is sent as `pics` with at most one item (`[]` when the project has none), so the field keeps its schema name. The project page is the exception: it sends every item of `pics` (project lead, 7 Dec 2026), or `[cover]` when `pics` is empty (project lead, 8 Dec 2026).
+- **`cover`** is only for the shelf (`ProjectCard`). The yearbook never uses it, and the project page header only when `pics` is empty: they show `pics` (the header) and `pics[0]` (the yearbook), so the pictures can differ. Set `cover` to keep the shelf picture apart from the header.
 - An optional field the document does not have is sent as `null` (strings, dates, numbers) or `[]` (lists).
 
 **Shared pieces**
@@ -147,7 +147,7 @@ Departments are sorted by `dept_name`, as in the yearbook query in DATABASE.md. 
 | --- | --- |
 | `GET /api/pages/home` | `{ key, title, blocks: Block[] }` |
 | `GET /api/projects` | `ProjectCard[]`, newest first |
-| `GET /api/projects/:slug` | `{ slug, name, start_date, end_date, venue, pics, is_yearbook_shown, blocks: Block[] }` (`pics`: at most one) |
+| `GET /api/projects/:slug` | `{ slug, name, start_date, end_date, venue, pics, is_yearbook_shown, blocks: Block[] }` (`pics`: all of the project's pictures) |
 | `GET /api/projects/:slug/yearbook` | `{ slug, name, pics, departments: Department[] }` (`pics`: at most one) |
 | `GET /api/tracks` | `{ key, display_name, desc }[]`, by `order` |
 | `GET /api/tracks/:key` | `{ key, display_name, desc, pics, achievements: { year, text, pics, project_name }[] }` (`project_name` *(response)*: the project's name as text) |

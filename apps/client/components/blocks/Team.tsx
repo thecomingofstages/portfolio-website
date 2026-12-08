@@ -188,7 +188,7 @@ export default function Team({ block }: TeamProps) {
             </span>
           </div>
 
-          <h2 className="font-heading text-h2 font-bold text-foreground">
+          <h2 className="font-heading text-h2 text-foreground">
             {title}
           </h2>
 
@@ -210,7 +210,7 @@ export default function Team({ block }: TeamProps) {
                 {track.badge}
               </span>
 
-              <h3 className="mt-2.5 font-heading text-h3 font-semibold text-foreground transition-colors group-hover:text-accent md:mt-3">
+              <h3 className="mt-2.5 font-heading text-h3 text-foreground transition-colors group-hover:text-accent md:mt-3">
                 {track.name}
               </h3>
 
@@ -264,7 +264,7 @@ export default function Team({ block }: TeamProps) {
               <span className="font-heading text-body font-medium tracking-wider text-accent uppercase">
                 {selectedTrack.badge}
               </span>
-              <h1 className="mt-1 font-heading text-h1 font-bold text-foreground">
+              <h1 className="mt-1 font-heading text-h1 text-foreground">
                 {selectedTrack.name}
               </h1>
               <p className="mt-1.5 font-body text-body text-muted md:mt-2 md:text-body-lg">
@@ -279,7 +279,7 @@ export default function Team({ block }: TeamProps) {
 
             {/* C. Achievements / ผลงานที่เคยทำ (Scroll Reveal, Borderless) */}
             <ScrollReveal className="mb-10 md:mb-14">
-              <h2 className="mb-3 font-heading text-h2 font-bold text-foreground md:mb-4">
+              <h2 className="mb-3 font-heading text-h2 text-foreground md:mb-4">
                 ผลงานที่เคยทำ
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
@@ -288,7 +288,7 @@ export default function Team({ block }: TeamProps) {
                     <div className="overflow-hidden rounded-[var(--radius-card)] bg-card-bg/60">
                       <div className="aspect-video w-full" />
                     </div>
-                    <h3 className="mt-2.5 font-heading text-h3 font-semibold text-foreground md:mt-3">
+                    <h3 className="mt-2.5 font-heading text-h3 text-foreground md:mt-3">
                       {proj.title}
                     </h3>
                     <p className="mt-1 font-body text-body text-muted">
@@ -301,7 +301,7 @@ export default function Team({ block }: TeamProps) {
 
             {/* D. Members / สมาชิกในสายงาน (Scroll Reveal, Borderless) */}
             <ScrollReveal className="mb-4">
-              <h2 className="mb-3 font-heading text-h2 font-bold text-foreground md:mb-4">
+              <h2 className="mb-3 font-heading text-h2 text-foreground md:mb-4">
                 สมาชิกในสายงาน
               </h2>
               {/* Mobile: 2 cols, Tablet: 2 cols, Desktop: 3 cols */}
@@ -311,7 +311,7 @@ export default function Team({ block }: TeamProps) {
                     <div className="overflow-hidden rounded-[var(--radius-card)] bg-card-bg/60">
                       <div className="aspect-[4/5] w-full" />
                     </div>
-                    <h3 className="mt-2 font-heading text-body-lg font-semibold text-foreground md:mt-3">
+                    <h3 className="mt-2 font-heading text-body-lg text-foreground md:mt-3">
                       {member.name}
                     </h3>
                     <p className="mt-0.5 font-body text-body text-muted md:mt-1">

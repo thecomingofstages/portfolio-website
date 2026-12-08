@@ -27,13 +27,19 @@ describe("GET /api/projects", () => {
     ]);
   });
 
-  it("keeps pics[0], not cover, in the project page header", async () => {
+  it("sends every pic, not cover, in the project page header", async () => {
     await db.models.projects.insertOne(
-      makeProject({ slug: "covered", cover: "https://media.test/c.webp", pics: ["https://media.test/a.webp"] }),
+      makeProject({ slug: "covered", cover: "https://media.test/c.webp", pics: ["https://media.test/a.webp", "https://media.test/b.webp"] }),
     );
     const res = await request(db.app()).get("/api/projects/covered");
-    expect(res.body.pics).toEqual(["https://media.test/a.webp"]);
+    expect(res.body.pics).toEqual(["https://media.test/a.webp", "https://media.test/b.webp"]);
     expect(res.body).not.toHaveProperty("cover");
+  });
+
+  it("falls back to [cover] in the header when the project has no pics", async () => {
+    await db.models.projects.insertOne(makeProject({ slug: "cover-only", cover: "https://media.test/c.webp", pics: [] }));
+    const res = await request(db.app()).get("/api/projects/cover-only");
+    expect(res.body.pics).toEqual(["https://media.test/c.webp"]);
   });
 
   it("returns [] when there are none", async () => {

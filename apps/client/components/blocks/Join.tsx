@@ -10,7 +10,7 @@ export default function Join({ block }: BlockProps<"join">) {
 
   return (
     <div className="flex flex-col gap-6 py-6 md:gap-8 md:py-8">
-      {title ? <h2 className="font-heading text-h2 font-bold text-foreground">{title}</h2> : null}
+      {title ? <h2 className="font-heading text-h2 text-foreground">{title}</h2> : null}
 
       {rounds.length > 0 ? (
         <ul className="flex flex-col gap-6">

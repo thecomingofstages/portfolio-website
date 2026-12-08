@@ -55,7 +55,7 @@ export default function Sponsors({ block }: BlockProps<"sponsors">) {
       {/* Block Heading */}
       {title ? (
         <div className="flex flex-col gap-2">
-          <h2 className="font-heading text-h2 font-bold text-foreground">
+          <h2 className="font-heading text-h2 text-foreground">
             {title}
           </h2>
           <div className="h-0.5 w-10 md:w-12 bg-accent" />
@@ -72,7 +72,7 @@ export default function Sponsors({ block }: BlockProps<"sponsors">) {
             {hasMultipleTiers && group.tier ? (
               <div className="flex items-center gap-2.5 md:gap-3">
                 <span className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-accent" />
-                <h3 className="font-heading text-h3 font-semibold text-foreground">
+                <h3 className="font-heading text-h3 text-foreground">
                   {group.tier}
                 </h3>
                 <div className="h-px flex-1 bg-border/60" />

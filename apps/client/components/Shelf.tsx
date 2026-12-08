@@ -47,6 +47,7 @@ export default function Shelf({
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const listboxId = useId();
+  const linkRef = useRef<HTMLAnchorElement>(null);
 
   // Distinct available years from start_date, sorted descending (newest first)
   const availableYears = useMemo(() => {
@@ -123,6 +124,13 @@ export default function Shelf({
   );
 
   const selectedProject = displayedProjects[activeIndex] ?? null;
+  // A click anywhere on the stage (the centre card or the background) follows the link below it.
+  const openSelected = (e?: React.MouseEvent) => {
+    const link = linkRef.current;
+    // A faked click drops Ctrl/⌘, so open the new tab ourselves.
+    if (link && (e?.ctrlKey || e?.metaKey)) window.open(link.href, "_blank", "noopener");
+    else link?.click();
+  };
   const selectedYearText = selectedProject ? formatYear(selectedProject.start_date) : null;
   const selectedDateText = selectedProject ? formatDate(selectedProject.start_date) : "";
 
@@ -136,7 +144,7 @@ export default function Shelf({
       {/* Header section: Title, Controls, or See all link */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         {title ? (
-          <h2 className="font-heading text-h2 font-bold text-foreground">{title}</h2>
+          <h2 className="font-heading text-h2 text-foreground">{title}</h2>
         ) : (
           <div />
         )}
@@ -228,12 +236,24 @@ export default function Shelf({
             aria-label="Projects list"
             aria-activedescendant={selectedProject ? `shelf-item-${selectedProject.slug}` : undefined}
             tabIndex={0}
-            className="group relative flex min-h-[360px] md:min-h-[440px] w-full items-center justify-center overflow-hidden border border-border/80 bg-gradient-to-b from-card-bg/40 via-card-bg/20 to-transparent py-10 focus-visible:outline-2 focus-visible:outline-accent rounded-[var(--radius-card)]"
+            onClick={openSelected}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && e.target === e.currentTarget) openSelected();
+            }}
+            className="group relative flex min-h-[360px] cursor-pointer md:min-h-[440px] w-full items-center justify-center overflow-hidden border border-border/80 bg-gradient-to-b from-card-bg/40 via-card-bg/20 to-transparent py-10 focus-visible:outline-2 focus-visible:outline-accent rounded-[var(--radius-card)]"
             style={{
               perspective: "1400px",
               perspectiveOrigin: "50% 50%", // Straight eye-level front view
             }}
           >
+            {/* The selected cover fills the stage behind the cards, darkened (FRONTEND.md "Shelf"). */}
+            {selectedProject?.cover ? (
+              <>
+                <Media key={selectedProject.cover} src={selectedProject.cover} alt="" fill sizes="100vw" className="object-cover" />
+                <div aria-hidden="true" className="absolute inset-0 bg-background/75" />
+              </>
+            ) : null}
+
             {/* Ambient golden stage spotlight behind active center card */}
             <div
               aria-hidden="true"
@@ -268,7 +288,7 @@ export default function Shelf({
                 const translateX =
                   offset === 0
                     ? 0
-                    : Math.sign(offset) * (96 + (absOffset - 1) * 64);
+                    : Math.sign(offset) * (120 + (absOffset - 1) * 72);
                 const translateZ = -absOffset * 36;
                 const scale =
                   offset === 0
@@ -282,11 +302,16 @@ export default function Shelf({
                     role="option"
                     aria-selected={isSelected}
                     type="button"
-                    onClick={() => selectProjectIndex(index)}
+                    onClick={(e) => {
+                      // A side card rotates to the centre; the centre card's click goes on to the stage and opens it.
+                      if (isSelected) return;
+                      e.stopPropagation();
+                      selectProjectIndex(index);
+                    }}
                     className={`absolute cursor-pointer flex flex-col items-center justify-center rounded-[var(--radius-card)] transition-all duration-1200 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-accent`}
                     style={{
-                      width: "195px",
-                      height: "280px",
+                      width: "240px",
+                      height: "240px",
                       transform: `translateX(${translateX}px) translateZ(${translateZ}px) scale(${scale})`,
                       transformStyle: "preserve-3d",
                       zIndex: isSelected ? 50 : 40 - Math.min(30, Math.round(absOffset)),
@@ -307,7 +332,7 @@ export default function Shelf({
                           src={cover}
                           alt={project.name}
                           fill
-                          sizes={isSelected ? "(min-width: 768px) 240px, 195px" : "150px"}
+                          sizes="240px"
                           className="object-cover"
                         />
                       ) : (
@@ -342,12 +367,13 @@ export default function Shelf({
               </button>
 
               {/* Project title and link to project page */}
-              <div className="flex min-w-0 flex-1 flex-col items-center px-1 text-center">
-                <Link
-                  href={`/projects/${encodeURIComponent(selectedProject.slug)}`}
-                  className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-button focus-visible:outline-2 focus-visible:outline-accent"
-                >
-                  <span className="min-w-0 font-heading text-body md:text-h3 font-bold text-foreground transition-colors group-hover:text-accent text-center break-words line-clamp-2">
+              <Link
+                ref={linkRef}
+                href={`/projects/${encodeURIComponent(selectedProject.slug)}`}
+                className="group flex min-w-0 flex-1 flex-col items-center px-1 text-center rounded-button focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+                  <span className="min-w-0 font-heading text-body md:text-h3 font-medium text-foreground transition-colors group-hover:text-accent text-center break-words line-clamp-2">
                     {selectedProject.name}
                   </span>
                   {(selectedYearText ?? selectedDateText) && (
@@ -355,13 +381,13 @@ export default function Shelf({
                       ● {selectedYearText ?? selectedDateText}
                     </span>
                   )}
-                </Link>
+                </span>
                 {selectedProject.summary && (
                   <p className="mt-1.5 max-w-full font-body text-body text-muted line-clamp-2 break-words">
                     {selectedProject.summary}
                   </p>
                 )}
-              </div>
+              </Link>
 
               {/* Next button */}
               <button

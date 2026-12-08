@@ -26,7 +26,7 @@ export default function TrackList({ tracks }: { tracks: Tracks }) {
               href={`/tracks/${encodeURIComponent(track.key)}`}
               className="flex flex-col gap-1 rounded-card border border-border bg-card-bg p-4 transition-colors hover:border-accent-hover focus-visible:outline-2 focus-visible:outline-accent md:p-5"
             >
-              <h2 className="text-h3 font-semibold text-foreground break-words">{track.display_name}</h2>
+              <h2 className="text-h3 text-foreground break-words">{track.display_name}</h2>
               {line ? <p className="text-body text-muted break-words">{line}</p> : null}
             </Link>
           </li>

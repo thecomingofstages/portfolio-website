@@ -206,6 +206,32 @@ describe("other blocks", () => {
     expect(get("hidden")).toBeUndefined();
   });
 
+  it("gallery: a project page puts the project's pics first, then the block's items; Home leaves it as is", async () => {
+    const items = [{ url: "https://media.test/g.webp", alt: "<...>", desc: "<...>" }];
+    const onProject = await projectPage("new", [block("gallery", { items })]);
+    expect(onProject("gallery").items).toEqual([
+      { url: "https://media.test/new.webp", alt: "<new>", desc: null },
+      { url: "https://media.test/2.webp", alt: "<new>", desc: null },
+      ...items,
+    ]);
+    const onHome = await home([block("gallery", { items })]);
+    expect(onHome("gallery").items).toEqual(items);
+  });
+
+  it("gallery: each image once; an item beats a project pic with the same url", async () => {
+    const items = [
+      { url: "https://media.test/2.webp", alt: "<item alt>", desc: "<...>" },
+      { url: "https://media.test/g.webp", alt: "<...>", desc: null },
+      { url: "https://media.test/g.webp", alt: "<again>", desc: null },
+    ];
+    const onProject = await projectPage("new", [block("gallery", { items })]);
+    expect(onProject("gallery").items).toEqual([
+      { url: "https://media.test/new.webp", alt: "<new>", desc: null },
+      items[0],
+      items[1],
+    ]);
+  });
+
   it("limit: 0 gives an empty list", async () => {
     const get = await home([block("projects", { limit: 0 })]);
     expect(get("projects").projects).toEqual([]);
