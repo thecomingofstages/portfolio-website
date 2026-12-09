@@ -150,6 +150,20 @@ describe("Shelf", () => {
     expect(screen.queryByText("<summary>")).toBeNull();
   });
 
+  it("keeps the oldest project's cover as the backdrop whatever is selected", () => {
+    const projects = [
+      { ...tcos2Card, cover: "https://example.test/new.jpg" },
+      { ...olderPlaceholder, cover: "https://example.test/old.jpg" },
+    ];
+    const { container } = render(<Shelf projects={projects} />);
+    const backdrop = () => container.querySelector("img[alt='']")?.getAttribute("src") ?? "";
+
+    expect(backdrop()).toContain("old.jpg");
+    fireEvent.click(screen.getByRole("button", { name: "Next project" }));
+    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+    expect(backdrop()).toContain("old.jpg");
+  });
+
   it("shows a placeholder, not a broken image, without a cover", () => {
     const { container } = render(<Shelf projects={[tcos2Card]} />);
     expect(container.querySelector("img")).toBeNull();
