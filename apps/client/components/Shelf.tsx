@@ -240,7 +240,7 @@ export default function Shelf({
             onKeyDown={(e) => {
               if (e.key === "Enter" && e.target === e.currentTarget) openSelected();
             }}
-            className="group relative flex min-h-[360px] cursor-pointer md:min-h-[440px] w-full items-center justify-center overflow-hidden border border-border/80 bg-gradient-to-b from-card-bg/40 via-card-bg/20 to-transparent py-10 focus-visible:outline-2 focus-visible:outline-accent rounded-[var(--radius-card)]"
+            className="group relative flex min-h-[560px] cursor-pointer md:min-h-[680px] w-full items-center justify-center overflow-hidden border border-border/80 bg-gradient-to-b from-card-bg/40 via-card-bg/20 to-transparent py-10 focus-visible:outline-2 focus-visible:outline-accent rounded-[var(--radius-card)]"
             style={{
               perspective: "1400px",
               perspectiveOrigin: "50% 50%", // Straight eye-level front view
@@ -268,12 +268,8 @@ export default function Shelf({
 
             {/* Centered Circular Stage */}
             <div
-              className="relative flex items-center justify-center"
-              style={{
-                width: "100%",
-                height: "320px",
-                transformStyle: "preserve-3d",
-              }}
+              className="relative flex h-[440px] w-full items-center justify-center md:h-[520px]"
+              style={{ transformStyle: "preserve-3d" }}
             >
               {displayedProjects.map((project, index) => {
                 const isSelected = index === activeIndex;
@@ -284,11 +280,12 @@ export default function Shelf({
                 const absOffset = Math.abs(offset);
 
                 // Multi-tier layered overlapping:
-                // Allows up to 4 visible cards on each side (total 9 cards in sight)
+                // Allows up to 4 visible cards on each side (total 9 cards in sight).
+                // Percent of the card's own width, so it holds at every card size.
                 const translateX =
                   offset === 0
                     ? 0
-                    : Math.sign(offset) * (120 + (absOffset - 1) * 72);
+                    : Math.sign(offset) * (50 + (absOffset - 1) * 30);
                 const translateZ = -absOffset * 36;
                 const scale =
                   offset === 0
@@ -308,11 +305,9 @@ export default function Shelf({
                       e.stopPropagation();
                       selectProjectIndex(index);
                     }}
-                    className={`absolute cursor-pointer flex flex-col items-center justify-center rounded-[var(--radius-card)] transition-all duration-1200 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-accent`}
+                    className={`absolute flex aspect-[210/297] w-[300px] cursor-pointer flex-col items-center justify-center md:w-[360px] rounded-[var(--radius-card)] transition-all duration-1200 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-accent`}
                     style={{
-                      width: "240px",
-                      height: "240px",
-                      transform: `translateX(${translateX}px) translateZ(${translateZ}px) scale(${scale})`,
+                      transform: `translateX(${translateX}%) translateZ(${translateZ}px) scale(${scale})`,
                       transformStyle: "preserve-3d",
                       zIndex: isSelected ? 50 : 40 - Math.min(30, Math.round(absOffset)),
                       opacity: absOffset > 4 ? 0 : isSelected ? 1 : Math.max(0.25, 0.95 - absOffset * 0.16),
@@ -332,7 +327,7 @@ export default function Shelf({
                           src={cover}
                           alt={project.name}
                           fill
-                          sizes="240px"
+                          sizes="(min-width: 768px) 360px, 300px"
                           className="object-cover"
                         />
                       ) : (
@@ -343,7 +338,9 @@ export default function Shelf({
                         />
                       )}
 
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-foreground/10" />
+                      {!isSelected && (
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-foreground/10" />
+                      )}
                     </div>
                   </button>
                 );
