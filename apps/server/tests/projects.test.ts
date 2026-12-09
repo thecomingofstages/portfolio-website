@@ -20,10 +20,10 @@ describe("GET /api/projects", () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual([
-      { slug: "new", name: "<...>", start_date: "2003-01-01T00:00:00.000Z", summary: null, cover: null },
-      { slug: "covered", name: "<...>", start_date: "2002-06-01T00:00:00.000Z", summary: "<...>", cover: "https://media.test/c.webp" },
+      { slug: "new", name: "<...>", start_date: "2003-01-01T00:00:00.000Z", summary: null, cover: null, pics: [] },
+      { slug: "covered", name: "<...>", start_date: "2002-06-01T00:00:00.000Z", summary: "<...>", cover: "https://media.test/c.webp", pics: ["https://media.test/a.webp"] },
       // No cover: the shelf falls back to pics[0].
-      { slug: "old", name: "<...>", start_date: "2001-01-01T00:00:00.000Z", summary: null, cover: "https://media.test/a.webp" },
+      { slug: "old", name: "<...>", start_date: "2001-01-01T00:00:00.000Z", summary: null, cover: "https://media.test/a.webp", pics: ["https://media.test/a.webp"] },
     ]);
   });
 

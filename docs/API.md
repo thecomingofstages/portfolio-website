@@ -81,7 +81,7 @@ No token. Read-only. Shown items only. A hidden or missing document returns `404
 | Endpoint | Used by | Returns |
 | --- | --- | --- |
 | `GET /api/pages/home` | Home | `pages{key:"home"}`: `title` and shown `blocks`, with each data block filled in |
-| `GET /api/projects` | `/projects` bookshelf | Shown projects, newest first by `start_date`: `slug`, `name`, `start_date`, `summary`, `cover` (the project's `cover`, else `pics[0]`). The year filter and the reverse toggle run in the browser |
+| `GET /api/projects` | `/projects` bookshelf | Shown projects, newest first by `start_date`: `slug`, `name`, `start_date`, `summary`, `cover` (the project's `cover`, else `pics[0]`: the card picture, to become the poster), `pics` (`pics[0]` only, at most one item: the stage background). The year filter and the reverse toggle run in the browser |
 | `GET /api/projects/:slug` | Project page | Fixed header: `name`, `start_date`, `end_date`, `venue`, `pics` (all of them, for the header slideshow; `[cover]` when `pics` is empty), `is_yearbook_shown`. Then shown `blocks`, with each data block filled in |
 | `GET /api/projects/:slug/yearbook` | Yearbook | `name`, `pics[0]`, and shown `team` grouped by `dept_key` (`dept_name`, `name`, `nickname`, `position`, `photo` only where allowed). `404` unless `is_yearbook_shown` |
 | `GET /api/tracks` | `/tracks` list | Shown tracks by `order`: `key`, `display_name`, `desc` |
@@ -120,7 +120,7 @@ The exact JSON of each public response. The client's `types/api.ts` follows this
 **Shared pieces**
 
 ```ts
-ProjectCard   = { slug, name, start_date, summary, cover } // summary: string or null; cover: URL or null, the project's cover, else pics[0]
+ProjectCard   = { slug, name, start_date, summary, cover, pics } // summary: string or null; cover: URL or null, the project's cover, else pics[0]; pics: at most one
 TrackCard     = { key, display_name, desc, pics }         // pics: at most one
 YearbookCard  = { slug, name, pics }                      // pics: at most one
 Member        = { name, nickname, position, photo }
