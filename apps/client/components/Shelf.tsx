@@ -339,14 +339,13 @@ export default function Shelf({
                         />
                       )}
 
-                      {!isSelected && (
-                        <div
-                          aria-hidden="true"
-                          data-dim=""
-                          className="pointer-events-none absolute inset-0 bg-background transition-opacity duration-1200"
-                          style={{ opacity: Math.min(0.7, absOffset * 0.18) }}
-                        />
-                      )}
+                      {/* Always mounted (opacity 0 at the centre) so the dim fades with the move instead of popping. */}
+                      <div
+                        aria-hidden="true"
+                        data-dim=""
+                        className="pointer-events-none absolute inset-0 bg-background transition-opacity duration-1200"
+                        style={{ opacity: Math.min(0.7, absOffset * 0.18) }}
+                      />
                     </div>
                   </button>
                 );
