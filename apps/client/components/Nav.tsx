@@ -14,7 +14,8 @@ export function isCurrent(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function Nav() {
+/** `hidden`: the hrefs of the links to leave out (components/SiteNav.tsx). */
+export default function Nav({ hidden = [] }: { hidden?: string[] }) {
   const pathname = usePathname() ?? "/";
 
   // Sticky, as frosted glass over the page scrolling under it.
@@ -32,7 +33,7 @@ export default function Nav() {
           <Image src="/logo.png" alt="The Coming of Stages" width={412} height={359} priority className="h-10 w-auto" />
         </Link>
         <ul className="flex flex-wrap items-center gap-1 sm:gap-2">
-          {NAV_LINKS.map(({ href, label }) => {
+          {NAV_LINKS.filter(({ href }) => !hidden.includes(href)).map(({ href, label }) => {
             const current = isCurrent(pathname, href);
             return (
               <li key={href}>
