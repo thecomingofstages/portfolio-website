@@ -1,7 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { projectList } from "@/fixtures/projects";
-import { TCOS2_NAME } from "@/fixtures/shared";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/server", () => ({ connection: async () => {} }));
@@ -22,11 +21,12 @@ describe("Project list page", () => {
 
     const options = within(screen.getByRole("listbox")).getAllByRole("option");
     expect(options).toHaveLength(projectList.length);
-    expect(screen.getByRole("link", { name: new RegExp(TCOS2_NAME) }).getAttribute("href")).toBe(
-      `/projects/${encodeURIComponent(projectList[0].slug)}`,
+    // The API sends newest first; the shelf starts on the oldest, the last one sent.
+    expect(screen.getByRole("link", { name: /<\.\.\.>/ }).getAttribute("href")).toBe(
+      `/projects/${encodeURIComponent(projectList[projectList.length - 1].slug)}`,
     );
     expect(screen.getByRole("toolbar", { name: "Filter by year" })).not.toBeNull();
-    expect(screen.getByRole("button", { name: /newest first/i })).not.toBeNull();
+    expect(screen.getByRole("button", { name: /oldest first/i })).not.toBeNull();
     expect(screen.queryByRole("link", { name: /see all/i })).toBeNull();
   });
 

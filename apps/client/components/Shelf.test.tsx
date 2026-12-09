@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Shelf from "./Shelf";
-import { NO_YEARBOOK_SLUG, TCOS2_NAME, TCOS2_SLUG, noYearbookCard, tcos2Card } from "@/fixtures/shared";
+import { NO_YEARBOOK_SLUG, TCOS2_SLUG, noYearbookCard, tcos2Card } from "@/fixtures/shared";
 import type { ProjectCard } from "@/types/api";
 
 
@@ -29,16 +29,12 @@ describe("Shelf", () => {
     expect(container.querySelector("[role='listbox']")).toBeNull();
   });
 
-  it("renders shelf spines and selects first project by default", () => {
+  it("starts on the oldest project: the API sends newest first and the shelf reverses it", () => {
     render(<Shelf projects={mockProjects} />);
-    const link = screen.getByRole("link", {
-      name: (accessibleName) => accessibleName.includes(TCOS2_NAME),
-    });
-    expect(link).not.toBeNull();
-    expect(link.getAttribute("href")).toBe(`/projects/${TCOS2_SLUG}`);
+    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
   });
 
-  it("stays on the first project after loading, with no spin-in", () => {
+  it("stays on the oldest project after loading, with no spin-in", () => {
     vi.useFakeTimers();
     try {
       render(<Shelf projects={mockProjects} />);
@@ -47,7 +43,7 @@ describe("Shelf", () => {
         act(() => {
           vi.advanceTimersByTime(50);
         });
-        expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+        expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
       }
     } finally {
       vi.useRealTimers();
@@ -58,28 +54,28 @@ describe("Shelf", () => {
     render(<Shelf projects={mockProjects} showFilter={true} />);
 
     const allBtn = screen.getByRole("button", { name: "ALL" });
-    // Buddhist-era year, as the dates show it: 2024 is 2567.
-    const year2024Btn = screen.getByRole("button", { name: "2567" });
+    // Buddhist-era year, as the dates show it: 2025 is 2568.
+    const year2025Btn = screen.getByRole("button", { name: "2568" });
     expect(allBtn).not.toBeNull();
-    expect(year2024Btn).not.toBeNull();
+    expect(year2025Btn).not.toBeNull();
 
-    fireEvent.click(year2024Btn);
-    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
+    fireEvent.click(year2025Btn);
+    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
 
     fireEvent.click(allBtn);
-    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
   });
 
   it("toggles reverse order on screen without mutating the original array", () => {
     const originalClone = [...mockProjects];
     render(<Shelf projects={mockProjects} showToggle={true} />);
 
-    const toggleBtn = screen.getByRole("button", { name: /Newest first/i });
+    const toggleBtn = screen.getByRole("button", { name: /Oldest first/i });
     expect(toggleBtn).not.toBeNull();
 
     fireEvent.click(toggleBtn);
 
-    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
+    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
 
     expect(mockProjects[0].slug).toBe(originalClone[0].slug);
     expect(mockProjects[1].slug).toBe(originalClone[1].slug);
@@ -92,17 +88,17 @@ describe("Shelf", () => {
     const prevBtn = screen.getByRole("button", { name: "Previous project" });
 
     fireEvent.click(nextBtn);
-    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
+    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
 
     fireEvent.click(prevBtn);
-    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
 
     const listbox = screen.getByRole("listbox");
     fireEvent.keyDown(listbox, { key: "ArrowRight" });
-    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
+    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
 
     fireEvent.keyDown(listbox, { key: "ArrowLeft" });
-    expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+    expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
   });
 
   it("opens the selected project from the centre card, the stage or Enter; a side card only rotates", () => {
@@ -120,18 +116,18 @@ describe("Shelf", () => {
 
       fireEvent.click(side);
       expect(opened).toEqual([]);
-      expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
+      expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
 
       fireEvent.click(side);
-      expect(opened).toEqual([`/projects/${NO_YEARBOOK_SLUG}`]);
+      expect(opened).toEqual([`/projects/${TCOS2_SLUG}`]);
       fireEvent.click(centre);
-      expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
+      expect(selectedProjectHref()).toBe(`/projects/${NO_YEARBOOK_SLUG}`);
       fireEvent.click(listbox);
       fireEvent.keyDown(listbox, { key: "Enter" });
-      expect(opened.slice(1)).toEqual([`/projects/${TCOS2_SLUG}`, `/projects/${TCOS2_SLUG}`]);
+      expect(opened.slice(1)).toEqual([`/projects/${NO_YEARBOOK_SLUG}`, `/projects/${NO_YEARBOOK_SLUG}`]);
       const open = vi.spyOn(window, "open").mockReturnValue(null);
       fireEvent.click(listbox, { ctrlKey: true });
-      expect(open).toHaveBeenCalledWith(expect.stringContaining(`/projects/${TCOS2_SLUG}`), "_blank", "noopener");
+      expect(open).toHaveBeenCalledWith(expect.stringContaining(`/projects/${NO_YEARBOOK_SLUG}`), "_blank", "noopener");
       expect(opened).toHaveLength(3);
       open.mockRestore();
     } finally {
@@ -147,7 +143,7 @@ describe("Shelf", () => {
   });
 
   it("shows the selected project's summary, and none when it has no summary", () => {
-    render(<Shelf projects={[{ ...tcos2Card, summary: "<summary>" }, olderPlaceholder]} />);
+    render(<Shelf projects={[{ ...tcos2Card, summary: null }, { ...olderPlaceholder, summary: "<summary>" }]} />);
     expect(screen.getByText("<summary>")).not.toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Next project" }));

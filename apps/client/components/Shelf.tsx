@@ -43,7 +43,7 @@ export default function Shelf({
   title,
 }: ShelfProps) {
   const [selectedYear, setSelectedYear] = useState<string>("all");
-  const [isReversed, setIsReversed] = useState<boolean>(false);
+  const [isReversed, setIsReversed] = useState<boolean>(true); // the API sends newest first; the shelf starts oldest first
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const listboxId = useId();
@@ -67,12 +67,10 @@ export default function Shelf({
       list = list.filter((p) => formatYear(p.start_date) === selectedYear);
     }
 
-    if (showToggle && isReversed) {
-      list.reverse();
-    }
+    if (isReversed) list.reverse();
 
     return list;
-  }, [projects, showFilter, selectedYear, showToggle, isReversed]);
+  }, [projects, showFilter, selectedYear, isReversed]);
 
   const count = displayedProjects.length;
   const activeIndex = count === 0 ? 0 : Math.min(selectedIndex, count - 1);
