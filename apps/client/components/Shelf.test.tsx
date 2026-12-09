@@ -150,18 +150,20 @@ describe("Shelf", () => {
     expect(screen.queryByText("<summary>")).toBeNull();
   });
 
-  it("keeps the oldest project's cover as the backdrop whatever is selected", () => {
+  it("backs the stage with the selected project's photo (pics[0]), not its cover; the cover when there are no pics", () => {
     const projects = [
-      { ...tcos2Card, cover: "https://example.test/new.jpg" },
-      { ...olderPlaceholder, cover: "https://example.test/old.jpg" },
+      { ...tcos2Card, cover: "https://example.test/poster-new.jpg", pics: ["https://example.test/photo-new.jpg"] },
+      { ...olderPlaceholder, cover: "https://example.test/poster-old.jpg", pics: [] },
     ];
     const { container } = render(<Shelf projects={projects} />);
     const backdrop = () => container.querySelector("img[alt='']")?.getAttribute("src") ?? "";
 
-    expect(backdrop()).toContain("old.jpg");
+    // Oldest first: the project without pics is selected, so its cover backs the stage.
+    expect(backdrop()).toContain("poster-old.jpg");
     fireEvent.click(screen.getByRole("button", { name: "Next project" }));
     expect(selectedProjectHref()).toBe(`/projects/${TCOS2_SLUG}`);
-    expect(backdrop()).toContain("old.jpg");
+    expect(backdrop()).toContain("photo-new.jpg");
+    expect(backdrop()).not.toContain("poster-new.jpg");
   });
 
   it("shows a placeholder, not a broken image, without a cover", () => {

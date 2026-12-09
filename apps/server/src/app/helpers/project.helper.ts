@@ -13,7 +13,7 @@ export const firstPic = (pics: readonly string[] | null | undefined): string[] =
 
 const cardFields = { slug: 1, name: 1, start_date: 1, summary: 1, cover: 1, pics: 1 } as const;
 
-/** A shelf card. `cover` is the shelf's picture only; the project page header shows `pics`. */
+/** A shelf card: `cover` is the card picture, `pics` (at most one) the stage background. */
 export function toProjectCard(p: Pick<ProjectDoc, "slug" | "name" | "start_date" | "summary" | "cover" | "pics">) {
   return {
     slug: p.slug,
@@ -21,6 +21,7 @@ export function toProjectCard(p: Pick<ProjectDoc, "slug" | "name" | "start_date"
     start_date: p.start_date,
     summary: p.summary || null,
     cover: p.cover || p.pics?.[0] || null,
+    pics: firstPic(p.pics),
   };
 }
 

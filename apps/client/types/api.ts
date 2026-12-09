@@ -22,6 +22,8 @@ export type ProjectCard = {
   summary: string | null;
   /** The shelf's picture: the project's cover, else its pics[0]. */
   cover: Url | null;
+  /** The stage background: pics[0] as a list of at most one, [] when the project has none. */
+  pics: Url[];
 };
 
 export type TrackCard = {

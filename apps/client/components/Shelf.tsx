@@ -122,9 +122,8 @@ export default function Shelf({
   );
 
   const selectedProject = displayedProjects[activeIndex] ?? null;
-  // The stage backdrop is the oldest project's cover (the API sends newest first, so the last one),
-  // whatever is selected, filtered or reversed.
-  const backdrop = projects[projects.length - 1]?.cover ?? null;
+  // The stage backdrop is the selected project's photo, never its poster: pics[0], else the cover.
+  const backdrop = selectedProject?.pics[0] ?? selectedProject?.cover ?? null;
   // A click anywhere on the stage (the centre card or the background) follows the link below it.
   const openSelected = (e?: React.MouseEvent) => {
     const link = linkRef.current;
@@ -247,10 +246,10 @@ export default function Shelf({
               perspectiveOrigin: "50% 50%", // Straight eye-level front view
             }}
           >
-            {/* The oldest project's cover fills the stage behind the cards, darkened (FRONTEND.md "Shelf"). */}
+            {/* The selected project's photo fills the stage behind the cards, darkened (FRONTEND.md "Shelf"). */}
             {backdrop ? (
               <>
-                <Media src={backdrop} alt="" fill sizes="100vw" className="object-cover" />
+                <Media key={backdrop} src={backdrop} alt="" fill sizes="100vw" className="object-cover" />
                 <div aria-hidden="true" className="absolute inset-0 bg-background/75" />
               </>
             ) : null}

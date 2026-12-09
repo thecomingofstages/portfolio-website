@@ -20,6 +20,7 @@ export const tcos2Card = {
   start_date: "2025-06-28T00:00:00.000Z",
   summary: "<...>",
   cover: null,
+  pics: [],
 } satisfies ProjectCard;
 
 export const noYearbookCard = {
@@ -28,6 +29,7 @@ export const noYearbookCard = {
   start_date: "<...>",
   summary: null,
   cover: null,
+  pics: [],
 } satisfies ProjectCard;
 
 export const tcos2YearbookCard = {
