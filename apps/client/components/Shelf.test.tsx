@@ -50,6 +50,15 @@ describe("Shelf", () => {
     }
   });
 
+  it("keeps every card fully opaque and dims side cards with an overlay", () => {
+    render(<Shelf projects={mockProjects} />);
+    const cards = screen.getAllByRole("option");
+    for (const card of cards) expect(card.style.opacity).toBe("");
+    // The centre card has no overlay; a side card has one.
+    expect(cards[0].querySelector("[data-dim]")).toBeNull();
+    expect(cards[1].querySelector("[data-dim]")).not.toBeNull();
+  });
+
   it("filters projects by year when filter tabs are on", () => {
     render(<Shelf projects={mockProjects} showFilter={true} />);
 
