@@ -50,6 +50,18 @@ describe("Shelf", () => {
     }
   });
 
+  it("keeps every card fully opaque, dims side cards with an overlay and hides far ones", () => {
+    const many = Array.from({ length: 10 }, (_, i) => ({ ...tcos2Card, slug: `p${i}` }));
+    render(<Shelf projects={many} />);
+    const cards = screen.getAllByRole("option", { hidden: true });
+    for (const card of cards) expect(card.style.opacity).toBe("");
+    const dim = (i: number) => cards[i].querySelector<HTMLElement>("[data-dim]")?.style.opacity;
+    expect(dim(0)).toBe("0"); // the centre card is not dimmed
+    expect(dim(1)).toBe("0.18");
+    expect(cards[4].style.visibility).toBe("visible"); // 4 steps away
+    expect(cards[5].style.visibility).toBe("hidden"); // 5 steps away
+  });
+
   it("filters projects by year when filter tabs are on", () => {
     render(<Shelf projects={mockProjects} showFilter={true} />);
 

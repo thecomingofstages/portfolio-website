@@ -310,7 +310,8 @@ export default function Shelf({
                       transform: `translateX(${translateX}%) translateZ(${translateZ}px) scale(${scale})`,
                       transformStyle: "preserve-3d",
                       zIndex: isSelected ? 50 : 40 - Math.min(30, Math.round(absOffset)),
-                      opacity: absOffset > 4 ? 0 : isSelected ? 1 : Math.max(0.25, 0.95 - absOffset * 0.16),
+                      // Cards are never see-through: distant ones are dimmed by the overlay below, then hidden.
+                      visibility: absOffset > 4 ? "hidden" : "visible",
                       pointerEvents: absOffset > 4 ? "none" : "auto",
                     }}
                   >
@@ -338,9 +339,13 @@ export default function Shelf({
                         />
                       )}
 
-                      {!isSelected && (
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-foreground/10" />
-                      )}
+                      {/* Always mounted (opacity 0 at the centre) so the dim fades with the move instead of popping. */}
+                      <div
+                        aria-hidden="true"
+                        data-dim=""
+                        className="pointer-events-none absolute inset-0 bg-background transition-opacity duration-1200"
+                        style={{ opacity: Math.min(0.7, absOffset * 0.18) }}
+                      />
                     </div>
                   </button>
                 );
