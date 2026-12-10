@@ -18,7 +18,7 @@ The admin side is out of scope here: for now it is direct calls to the admin API
 
 **Blocks from later sprints.** The `join`, `tracks` and `yearbook` blocks may already sit in Home's `blocks` during sprint 1. Until their sprint ships, BlockRenderer renders nothing for them. The rest of the page still works, and nothing in the database has to change.
 
-**Nav links to unbuilt pages.** The Nav shows all four links from sprint 1. `/join` and `/tracks` show the 404 page until their sprints ship.
+**Empty tabs.** The Nav shows Tracks only while a track is shown, and Join only while a round is open (`SiteNav` asks `GET /api/tracks` and `GET /api/join` per request). A failed request hides the tab. The pages still open by URL.
 
 ## Paths
 
@@ -38,7 +38,7 @@ The admin side is out of scope here: for now it is direct calls to the admin API
 
 | From                   | Link                         | To                                              |
 | ---------------------- | ---------------------------- | ----------------------------------------------- |
-| Nav, on every page     | TCOS, Projects, Tracks, Join | `/`, `/projects`, `/tracks`, `/join`            |
+| Nav, on every page     | TCOS, Projects, Tracks, Join (Tracks and Join only while not empty) | `/`, `/projects`, `/tracks`, `/join`            |
 | Home `projects` block  | a spine                      | `/projects/<slug>`                              |
 | Home `projects` block  | "See all"                    | `/projects`                                     |
 | `/projects`            | a spine                      | `/projects/<slug>`                              |
@@ -90,7 +90,7 @@ types/api.ts                         response types, matching API.md
 | Component       | Does                                                                                                                                                                                                                                                   |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Layout`        | Page shell with `Nav`                                                                                                                                                                                                                                  |
-| `Nav`           | Static: TCOS (→ `/`), Projects (→ `/projects`), Tracks (→ `/tracks`), Join (→ `/join`)                                                                                                                                                                 |
+| `Nav`           | TCOS (→ `/`), Projects (→ `/projects`), Tracks (→ `/tracks`), Join (→ `/join`). `SiteNav` hides Tracks and Join while they are empty |
 | `BlockRenderer` | Takes a page's `blocks` and renders the component for each `type`. Skips unknown types and types from sprints not built yet                                                                                                                            |
 | `ProjectHeader` | The fixed header on a project page: `name`, `start_date`–`end_date`, `venue`, `pics` (or `[cover]` when `pics` is empty) as a slideshow (5 seconds per picture, with a pause button; with reduced motion it shows `pics[0]` only; project lead, 7 Dec 2026). Sprint 3 adds the Yearbook button (only when `is_yearbook_shown`)                                                                                             |
 | `Shelf`         | The bookshelf: one A4 portrait card (210:297) per project showing its `cover` (to become the project poster), the selected one larger in the middle; every card is fully opaque (side cards are dimmed by a dark overlay and cards more than 4 steps away are hidden; project lead, 10 Dec 2026), on a stage about 560px tall (680px from 768px), over the selected project's photo, `pics[0]` (else its `cover` when `pics` is empty), darkened across the whole shelf (project lead, 9 Dec 2026), its `name` and year on one line and `summary` below, ← → to move. A click on the centre card, the stage around it or the text below opens the selected project; a side card rotates to the centre; Enter on the shelf opens the selected project (project lead, 8 Dec 2026). The API sends newest first and the shelf starts oldest first on Home and `/projects` (project lead, 9 Dec 2026). Props turn on the year filter and the reverse toggle (on for `/projects`, off on Home; the toggle starts on "Oldest first") and a "See all" link (Home) |
