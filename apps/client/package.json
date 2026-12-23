@@ -19,8 +19,8 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "1.20.10",
-    "next": "16.3.8",
+    "@opennextjs/cloudflare": "1.21.2",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-markdown": "10.1.0",
@@ -35,11 +35,11 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.2",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.3.8",
+    "eslint-config-next": "16.5.3",
     "jsdom": "30.1.2",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
     "vitest": "5.0.4",
-    "wrangler": "4.149.0"
+    "wrangler": "4.177.0"
   }
 }
