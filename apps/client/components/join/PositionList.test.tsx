@@ -207,6 +207,17 @@ describe("PositionList", () => {
     expect(open[0].querySelector(":scope > summary")!.textContent).toBe("A (1)");
   });
 
+  it("keeps the flags out of the folded row, under the description", () => {
+    const { container } = render(
+      <PositionList positions={[{ ...fixturePosition, description: "<...>", portfolio_required: true, onsite_required: true }]} />,
+    );
+
+    const flag = container.querySelector('[data-field="portfolio_required"]') as HTMLElement;
+    expect(flag.closest("summary")).toBeNull();
+    expect(flag.parentElement!.previousElementSibling!.textContent).toBe("<...>");
+    expect(flag.parentElement!.children).toHaveLength(2);
+  });
+
   it("renders nothing when positions is empty or null", () => {
     const { container, rerender } = render(<PositionList positions={[]} />);
 

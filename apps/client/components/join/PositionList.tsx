@@ -8,8 +8,6 @@ export type PositionListProps = {
 const ROWS = "flex flex-col divide-y divide-border";
 const SUMMARY =
   "cursor-pointer py-3 marker:text-accent focus-visible:outline-2 focus-visible:outline-accent";
-const BADGE =
-  "rounded-button border border-accent bg-accent px-3.5 py-0.5 font-bold text-background";
 
 function nonEmpty(value: string | null | undefined): string | null {
   return value && value.trim() !== "" ? value : null;
@@ -60,9 +58,9 @@ function groupBy(positions: Position[], field: "dept_name" | "unit_name") {
  * the position. Groups and positions keep the order the API sends them. A round
  * with a single ฝ่าย starts with it open.
  *
- * A position's folded row shows `title` and the flags; opened, it shows:
- * - `description` and `requirements`;
- * - `portfolio_required` and `onsite_required` as gold badges when true;
+ * A position's folded row shows `title`; opened, it shows:
+ * - `description`, then `portfolio_required` and `onsite_required` as gold bullets
+ *   when true, then `requirements`;
  * - `audition` details when present (clip brief, max minutes, file name, upload method,
  *   `pieces` in API order, and onsite audition round).
  *
@@ -111,23 +109,6 @@ export default function PositionList({ positions }: PositionListProps) {
             <h3 className="inline font-heading text-body-lg text-foreground">
               {position.title}
             </h3>
-
-            {/* Flags: portfolio_required and onsite_required */}
-            {portfolioRequired || onsiteRequired ? (
-              <span className="mt-2 flex flex-wrap gap-2 font-body text-body">
-                {portfolioRequired ? (
-                  <span data-field="portfolio_required" className={BADGE}>
-                    {"ต้องส่ง Portfolio"}
-                  </span>
-                ) : null}
-                {/* onsite_required (must be able to work onsite in Bangkok) */}
-                {onsiteRequired ? (
-                  <span data-field="onsite_required" className={BADGE}>
-                    {"สามารถมาทำงานที่กรุงเทพได้"}
-                  </span>
-                ) : null}
-              </span>
-            ) : null}
           </summary>
 
           <div className="flex flex-col gap-4 pb-4 pl-4">
@@ -136,6 +117,18 @@ export default function PositionList({ positions }: PositionListProps) {
               <p className="font-body text-body text-foreground">
                 {description}
               </p>
+            ) : null}
+
+            {/* Flags: portfolio_required and onsite_required (must be able to work onsite in Bangkok) */}
+            {portfolioRequired || onsiteRequired ? (
+              <ul className="list-disc space-y-1.5 pl-5 font-body text-body text-accent">
+                {portfolioRequired ? (
+                  <li data-field="portfolio_required">{"ต้องส่ง Portfolio"}</li>
+                ) : null}
+                {onsiteRequired ? (
+                  <li data-field="onsite_required">{"สามารถมาทำงานที่กรุงเทพได้"}</li>
+                ) : null}
+              </ul>
             ) : null}
 
             {/* requirements[] */}

@@ -239,8 +239,8 @@ Leave these as `TODO(<question>)` until the project lead answers:
 - **Files:** `components/join/PositionList.tsx`
 - **Done when:**
   - Each position shows `dept_name`, `unit_name`, `title`, `description` and `requirements`.
-  - The portfolio and onsite flags show.
-  - Positions fold by `dept_name`, then `unit_name`, then position (its `title` and flags show while folded); a round with one `dept_name` starts with it open.
+  - The portfolio and onsite flags show, as gold bullets under `description`.
+  - Positions fold by `dept_name`, then `unit_name`, then position (only its `title` shows while folded); a round with one `dept_name` starts with it open.
   - When there is an `audition`, it shows the clip brief, maximum minutes, file name, upload method, `pieces` and onsite round.
 
 ### 2.3 Timeline

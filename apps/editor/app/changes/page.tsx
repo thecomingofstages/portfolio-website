@@ -3,8 +3,8 @@ import Image from "next/image";
 // Screenshots of the public /join page at 375px wide; `height` is the page's real height then.
 const SHOTS = [
   { src: "/changes/join-before.jpg", title: "Before", note: "Every position open", width: 254, height: 16000, page: 23607 },
-  { src: "/changes/join-after.jpg", title: "After", note: "Folded, as the page opens", width: 375, height: 4002, page: 4002 },
-  { src: "/changes/join-after-open.jpg", title: "After, tapped", note: "ฝ่าย, แผนก and one position opened", width: 375, height: 5874, page: 5874 },
+  { src: "/changes/join-after.jpg", title: "After", note: "Folded, as the page opens", width: 375, height: 3843, page: 3843 },
+  { src: "/changes/join-after-open.jpg", title: "After, tapped", note: "ฝ่าย, แผนก and one position opened", width: 375, height: 4925, page: 4925 },
 ];
 
 /** What a change to the public site looks like, before and after. */
