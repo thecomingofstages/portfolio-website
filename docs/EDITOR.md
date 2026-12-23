@@ -17,6 +17,7 @@ It is a Next.js (App Router) app. It talks only to the server's [Admin API](API.
 | `/tracks/[key]` | A whole track: its fields and its `achievements` | `GET /api/admin/tracks/:key`, `PUT /api/admin/tracks/:key` |
 | `/new/round` | A new recruitment round: `title`, `opens_at`, `closes_at` | `POST /api/admin/apply` |
 | `/apply/[id]` | A whole round: its fields, `qualifications`, `positions` (with `audition`) and `timeline` | `GET /api/admin/apply/:id`, `PUT /api/admin/apply/:id` |
+| `/changes` | Before and after screenshots of a change to the public site, kept in `apps/editor/public/changes/` | — |
 | `/api/upload` | Not a page: image uploads from the forms, passed on with the token | `POST /api/admin/uploads` |
 
 **Project fields it edits:** `slug`, `name`, `type`, `status`, `start_date`, `end_date`, `venue`, `summary`, `cover`, `pics`, `org_chart_image`, `is_yearbook_shown`, `is_shown`.

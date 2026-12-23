@@ -161,9 +161,61 @@ describe("PositionList", () => {
       .map((h) => h.textContent);
     expect(positionHeadings).toEqual(["ตำแหน่งที่เปิดรับ", fixturePosition.title, "<...>"]);
 
-    const firstPositionItem = container.querySelector("section > ul > li") as HTMLElement;
+    const firstPositionItem = container.querySelector("details details > summary + div") as HTMLElement;
     const pieceList = within(firstPositionItem).getAllByRole("listitem");
     expect(pieceList.map((li) => li.textContent)).toEqual(orderedPieces);
+  });
+
+  it("folds positions under ฝ่าย then แผนก, keeping the API order", () => {
+    const at = (dept_name: string | null, unit_name: string | null, title: string): Position => ({
+      ...fixturePosition,
+      dept_name,
+      unit_name,
+      title,
+      audition: null,
+    });
+
+    const { container } = render(
+      <PositionList
+        positions={[
+          at(null, null, "loose"),
+          at("A", null, "a1"),
+          at("A", "U ", "u1"),
+          at("B", null, "b1"),
+          at("A", "U", "u2"),
+        ]}
+      />,
+    );
+
+    const label = (details: Element) => details.querySelector(":scope > summary")!.textContent;
+    const top = [...container.querySelectorAll("section > ul > li > details")];
+    expect(top.map(label).slice(1)).toEqual(["A (3)", "B (1)"]);
+    expect(label(top[0])).toContain("loose");
+
+    const inA = [...top[1].querySelectorAll(":scope > ul > li > details")];
+    expect(label(inA[0])).toContain("a1");
+    expect(label(inA[1])).toBe("U (2)");
+
+    expect(container.querySelectorAll("details[open]")).toHaveLength(0);
+  });
+
+  it("opens the ฝ่าย when the round has only one, with its positions still folded", () => {
+    const { container } = render(<PositionList positions={[{ ...fixturePosition, dept_name: "A", unit_name: null }]} />);
+
+    const open = [...container.querySelectorAll("details[open]")];
+    expect(open).toHaveLength(1);
+    expect(open[0].querySelector(":scope > summary")!.textContent).toBe("A (1)");
+  });
+
+  it("keeps the flags out of the folded row, under the description", () => {
+    const { container } = render(
+      <PositionList positions={[{ ...fixturePosition, description: "<...>", portfolio_required: true, onsite_required: true }]} />,
+    );
+
+    const flag = container.querySelector('[data-field="portfolio_required"]') as HTMLElement;
+    expect(flag.closest("summary")).toBeNull();
+    expect(flag.parentElement!.previousElementSibling!.textContent).toBe("<...>");
+    expect(flag.parentElement!.children).toHaveLength(2);
   });
 
   it("renders nothing when positions is empty or null", () => {
