@@ -107,7 +107,7 @@ export const EMPTY_LABELS: Record<string, Record<string, string>> = {
   article: { title: "Section heading", body: "Write the text here", image: NO_IMAGE },
   image: { title: "Section heading", url: NO_IMAGE, caption: "Caption", credit: "Credit" },
   quote: { title: "Section heading", text: "The quote", who: "Who said it", role: "Their role", background_image: NO_IMAGE },
-  gallery: { title: "Section heading", "items.*.url": NO_IMAGE, "items.*.desc": "Description" },
+  gallery: { title: "Section heading", "items.*.url": NO_IMAGE },
   button: { title: "Section heading", "buttons.*.label": "Button" },
   video: { title: "Section heading", "videos.*.title": "Video title", "videos.*.caption": "Caption" },
 };

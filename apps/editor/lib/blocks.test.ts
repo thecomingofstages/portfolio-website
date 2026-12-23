@@ -64,7 +64,8 @@ describe("editing on the page", () => {
   });
 
   it("accepts only those fields, by kind", () => {
-    expect(isPageField("gallery", "items.3.desc", "text")).toBe(true);
+    // The caption shows only full screen, so it is edited in the panel.
+    expect(isPageField("gallery", "items.3.desc", "text")).toBe(false);
     expect(isPageField("gallery", "items.3.url", "text")).toBe(false);
     expect(isPageField("gallery", "items.3.url", "images")).toBe(true);
     expect(isPageField("hero", "slides.0", "images")).toBe(true);

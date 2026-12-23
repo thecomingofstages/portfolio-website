@@ -344,7 +344,7 @@ export const PAGE_FIELDS: Partial<Record<BlockType, { text: readonly string[]; i
   article: { text: ["title", "body"], images: ["image"] },
   image: { text: ["title", "caption", "credit"], images: ["url"] },
   quote: { text: ["title", "text", "who", "role"], images: ["background_image"] },
-  gallery: { text: ["title", "items.*.desc"], images: ["items.*.url"] },
+  gallery: { text: ["title"], images: ["items.*.url"] },
   button: { text: ["title", "buttons.*.label"], images: [] },
   video: { text: ["title", "videos.*.title", "videos.*.caption"], images: [] },
   // stats value stays panel-only: typing on the page would turn 306 into the text "306".
