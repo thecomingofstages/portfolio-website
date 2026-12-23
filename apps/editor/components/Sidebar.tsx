@@ -11,6 +11,7 @@ export const NAV_ITEMS = [
   { href: "/projects", label: "Projects", paths: ["/projects", "/new/project"] },
   { href: "/apply", label: "Recruitment rounds", paths: ["/apply", "/new/round"] },
   { href: "/tracks", label: "Tracks", paths: ["/tracks", "/new/track"] },
+  { href: "/changes", label: "What changed", paths: ["/changes"] },
 ] as const;
 
 export function isActivePath(pathname: string, item: (typeof NAV_ITEMS)[number]): boolean {

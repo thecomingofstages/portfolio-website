@@ -12,6 +12,7 @@ describe("isActivePath", () => {
     expect(active("/apply")).toEqual(["Recruitment rounds"]);
     expect(active("/apply/abc")).toEqual(["Recruitment rounds"]);
     expect(active("/new/track")).toEqual(["Tracks"]);
+    expect(active("/changes")).toEqual(["What changed"]);
   });
 
   it("does not match a path that only shares a prefix", () => {

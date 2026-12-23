@@ -46,6 +46,15 @@ describe("Reveal", () => {
     expect(watched).toEqual([]);
   });
 
+  it("hides nothing inside a fold", () => {
+    page();
+    document.querySelector("section")!.insertAdjacentHTML("beforeend", `<details><ul><li id="folded">Folded</li></ul></details>`);
+    const folded = document.getElementById("folded")!;
+    folded.getBoundingClientRect = () => ({ top: window.innerHeight + 500 }) as DOMRect;
+    render(<Reveal />);
+    expect(folded.dataset.reveal).toBeUndefined();
+  });
+
   it("hides nothing in edit mode", () => {
     pathname = "/edit";
     const { below } = page();

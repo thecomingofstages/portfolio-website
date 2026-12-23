@@ -111,6 +111,13 @@
   }
 }
 
+/* A printed page shows what is folded too (the positions on /join). */
+@media print {
+  details::details-content {
+    content-visibility: visible;
+  }
+}
+
 /* A Hero that opens the page sits right under the nav. */
 main:has(> :first-child > section:first-child > .hero-banner) {
   padding-top: 0;

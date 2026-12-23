@@ -43,7 +43,8 @@ export default function Reveal() {
         });
     });
     for (const el of document.querySelectorAll<HTMLElement>(REVEAL_TARGETS)) {
-      if (el.dataset.reveal || el.getBoundingClientRect().top < window.innerHeight) continue;
+      // Nothing inside a fold: the observer can miss it when it opens, leaving it invisible.
+      if (el.dataset.reveal || el.closest("details") || el.getBoundingClientRect().top < window.innerHeight) continue;
       el.dataset.reveal = "hidden";
       observer.observe(el);
     }
